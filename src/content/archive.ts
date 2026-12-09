@@ -70,29 +70,8 @@ export const archive: ArchiveEntry[] = [
         en: "Drawing on the outdoor picnic experiences we all shared, we chose picnic outdoor gear as our topic — starting from evenings on the Han River, sitting on a mat, music on, watching the sunset.",
       },
     ],
-    media: imgs("common-ground", 2),
-  },
-  {
-    id: "journey",
-    title: { ko: "피크닉 여정 분석", en: "Picnic Journey Analysis" },
-    meta: { ko: "준비 → 귀가, 9단계", en: "Prepare → Return, 9 stages" },
-    date: "2026.09",
-    body: [
-      {
-        ko: "준비, 이동, 자리 탐색, 설치, 식사, 휴식, 자세 변경, 정리, 귀가. 각 단계의 행동과 불편, 그리고 디자인 기회를 정리했다.",
-        en: "Prepare, move, find a spot, set up, eat, rest, shift posture, pack up, return. We mapped behaviours, pain points and design opportunities at each stage.",
-      },
-    ],
-    notes: {
-      label: { ko: "발견한 불편", en: "Pain points" },
-      items: [
-        { ko: "손이 부족하고 무게가 한쪽으로 쏠린다", en: "Not enough hands; weight pulls to one side" },
-        { ko: "바람에 돗자리가 접히고 물건이 흩어진다", en: "Wind folds the mat and scatters things" },
-        { ko: "햇빛 방향이 바뀌고 그늘이 없다", en: "The sun moves and there is no shade" },
-        { ko: "펼치고 조립하는 과정이 귀찮다", en: "Unfolding and assembling is a chore" },
-      ],
-    },
-    media: imgs("journey", 1, "16/9"),
+    media: imgs("common-ground", 1),
+    board: [0],
   },
   {
     id: "interview",
@@ -659,7 +638,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "인터뷰와 분석을 거쳐 피크닉의 불편을 찾아낸 과정",
       en: "Interviews and analysis that surfaced the discomforts of picnicking",
     },
-    ids: ["common-ground", "journey", "interview"],
+    ids: ["common-ground", "interview"],
   },
   {
     id: "exploration",

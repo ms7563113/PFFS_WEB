@@ -60,6 +60,8 @@ const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 /** 인터뷰지처럼 여러 장을 아주 빠르게 넘겨 한 타일로 보여줍니다 (화면에 보일 때만 돌아감) */
 const FLIP_MS = 150;
+// 블록 위에 이만큼 머물러야 나머지가 흐려짐
+const HOVER_DELAY = 400;
 
 /** 보드에서는 세로 사진도 가로(3:2)로 잘라 보여줘 줄이 들쭉날쭉해지지 않게 함 */
 const isPortrait = (ratio: string) => {
@@ -198,6 +200,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const leaveTimer = useRef<number | null>(null);
+  const enterTimer = useRef<number | null>(null);
   const fromRects = useRef<(DOMRect | null)[]>([]);
   const pushed = useRef(false);
   const closing = useRef(false);
@@ -239,6 +242,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
         history.pushState({ step: id }, "", `#${id}`);
         pushed.current = true;
       }
+      if (enterTimer.current) window.clearTimeout(enterTimer.current);
       setHover(null);
       setActive(id);
     },
@@ -393,13 +397,20 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
     [],
   );
 
-  // 호버: 같은 단계만 남기고 나머지는 흐리게 (나가는 건 한 틱 늦춰 사진 사이를 지날 때 깜빡이지 않게)
+  // 호버: 한 블록 위에 1초 머문 뒤에야 나머지를 흐리게 (스치듯 지나갈 때 깜빡여 눈이 피로하지 않게).
+  // 이미 흐려진 상태에서 다른 블록으로 옮기면 바로 따라가고, 나가는 건 한 틱 늦춰 사진 사이를 지날 때 깜빡이지 않게
   const enter = (id: string) => {
     if (!window.matchMedia("(hover: hover)").matches || active) return;
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
-    setHover(id);
+    if (enterTimer.current) window.clearTimeout(enterTimer.current);
+    if (hover) {
+      setHover(id);
+      return;
+    }
+    enterTimer.current = window.setTimeout(() => setHover(id), HOVER_DELAY);
   };
   const leave = () => {
+    if (enterTimer.current) window.clearTimeout(enterTimer.current);
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
     leaveTimer.current = window.setTimeout(() => setHover(null), 0);
   };

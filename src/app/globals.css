@@ -388,7 +388,7 @@ video {
   min-width: 0;
   text-align: left;
   cursor: pointer;
-  transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .arc-item.is-dim {
