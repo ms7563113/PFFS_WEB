@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import Media from "@/components/Media";
+import SetupSteps from "@/components/SetupSteps";
 import { pica } from "@/content/pica";
 import { hasLocale, t } from "@/lib/i18n";
 import { IMAGE_QUALITY } from "@/lib/media";
@@ -50,9 +51,22 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* 삼각대 — 오른쪽 끝으로 흘러나감 */}
-      <section className="pica-tripod">
-        <Media item={p.tripod} lang={lang} sizes="80vw" />
+      {/* 사람 — 화면 전체 폭 */}
+      <section className="pica-person">
+        <Media item={p.person} lang={lang} />
+      </section>
+
+      {/* 디테일 3장 + Structure */}
+      <section className="pica-details">
+        <div className="pica-trio">
+          {p.details.map((m) => (
+            <Media key={m.src} item={m} lang={lang} sizes="(max-width: 760px) 100vw, 33vw" />
+          ))}
+        </div>
+        <div className="pica-structure">
+          <h2>{t(p.structure.label, lang)}</h2>
+          <p>{t(p.structure.text, lang)}</p>
+        </div>
       </section>
 
       {/* 잔디 + 코어 */}
@@ -61,9 +75,16 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
         <Media item={p.core} lang={lang} sizes="(max-width: 760px) 100vw, 50vw" />
       </section>
 
-      {/* 사람 — 화면 전체 폭 */}
-      <section className="pica-person">
-        <Media item={p.person} lang={lang} />
+      {/* 설명서 읽는 뒷모습 — 화면 전체 폭 */}
+      <section className="pica-manual">
+        <Media item={p.manual} lang={lang} />
+      </section>
+
+      {/* 이동 장면 2장 */}
+      <section className="pica-move">
+        {p.move.map((m) => (
+          <Media key={m.src} item={m} lang={lang} sizes="(max-width: 760px) 100vw, 66vw" />
+        ))}
       </section>
 
       {/* 설치: 왼쪽 일러스트는 스크롤, 오른쪽 영상은 고정 */}
@@ -71,24 +92,48 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
         <div className="pica-setup-video">
           <video src={p.setup.video} poster={p.setup.poster} autoPlay muted loop playsInline preload="metadata" />
         </div>
-        <ol
-          className="pica-setup-steps"
-          style={{ aspectRatio: `${frame.width} / ${frame.height}` }}
-        >
-          {p.setup.steps.map((s, i) => (
+        <SetupSteps style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
+          {p.setup.steps.map((s, i) => {
+            const [rw, rh] = s.still.ratio.split("/").map(Number);
+            return (
             <li
               key={s.src}
-              style={{
-                left: `${(s.x / frame.width) * 100}%`,
-                top: `${(s.y / frame.height) * 100}%`,
-                width: `${(s.w / frame.width) * 100}%`,
-              }}
+              style={{ top: `${(s.y / frame.height) * 100}%` }}
             >
+              <p className="pica-step-caption">
+                <span className="pica-step-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pica-step-text">{t(s.text, lang)}</span>
+              </p>
               {/* eslint-disable-next-line @next/next/no-img-element -- 라인 일러스트 SVG는 최적화 없이 그대로 */}
-              <img src={s.src} alt={`${String(i + 1).padStart(2, "0")} ${t(s.text, lang)}`} />
+              <img
+                src={s.src}
+                alt=""
+                style={{
+                  marginLeft: `${(s.x / frame.width) * 100}%`,
+                  width: `${(s.w / frame.width) * 100}%`,
+                }}
+              />
+              {/* 일러스트에 마우스를 올리면 커서 오른쪽을 따라다니는 스틸컷 */}
+              <Image
+                className="pica-still"
+                src={s.still.src}
+                alt={t(s.still.alt, lang)}
+                width={1600}
+                height={Math.round((1600 * rh) / rw)}
+                quality={IMAGE_QUALITY}
+                sizes="40vw"
+                style={{ "--w": s.still.w, aspectRatio: s.still.ratio } as CSSProperties}
+              />
             </li>
-          ))}
-        </ol>
+            );
+          })}
+        </SetupSteps>
+      </section>
+      {/* 설치 영상 다음 2장 */}
+      <section className="pica-after">
+        {p.after.map((m) => (
+          <Media key={m.src} item={m} lang={lang} sizes="(max-width: 760px) 100vw, 66vw" />
+        ))}
       </section>
     </article>
   );

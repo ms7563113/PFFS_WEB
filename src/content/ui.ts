@@ -10,7 +10,5 @@ export const ui = {
   },
   expandAll: { ko: "모두 펼치기", en: "Expand all" },
   collapseAll: { ko: "모두 접기", en: "Collapse all" },
-  designers: { ko: "디자이너", en: "Designers" },
-  course: { ko: "수업", en: "Course" },
   all: { ko: "전체", en: "All" },
 } satisfies Record<string, L | Record<string, L>>;
