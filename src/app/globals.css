@@ -1,0 +1,628 @@
+/* =========================================================
+   PICA — 디자인 토큰
+   Figma에서 레이아웃을 수정하면 이 값들부터 맞춰 주세요.
+   ========================================================= */
+:root {
+  /* 컬러 */
+  --bg: #f1f1f1;
+  --fg: #000000;
+  --muted: #858585;
+  --line: #dcdcdc;
+  --placeholder: #e4e4e4;
+
+  /* Figma 1920px 캔버스의 1px — 디자인 수치를 그대로 옮길 때 사용 */
+  --u: calc(100vw / 1920);
+
+  /* 타이포 — vw 단위라 화면 폭에 비례해 커지고 작아짐 */
+  --fs-xl: 6.4vw;   /* 페이지 제목 */
+  --fs-l: 2.6vw;    /* 큰 본문, 메뉴 */
+  --fs-m: 17px;     /* 긴 설명 */
+  --fs-s: 13px;     /* 라벨, 캡션 */
+  --lh-tight: 1.05;
+  --lh-text: 1.55;
+  --weight: 300;
+
+  /* 그리드 */
+  --cols: 12;
+  --gutter: 10px;
+  --pad-x: 20px;
+  --pad-top: 20px;
+  --section-gap: 14vh;
+  --nav-h: calc(var(--pad-top) * 2 + var(--fs-l) * var(--lh-tight));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --fs-xl: 13vw;
+    --fs-l: 5.5vw;
+    --fs-m: 15px;
+    --fs-s: 12px;
+    --gutter: 7px;
+    --pad-x: 12px;
+    --pad-top: 14px;
+    --section-gap: 9vh;
+  }
+}
+
+/* ========================================================= 기본 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+  font-weight: var(--weight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.no-scroll {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================================= 타이포 */
+.text-xl {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.04em;
+  font-weight: var(--weight);
+}
+
+.text-l {
+  font-size: var(--fs-l);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: var(--weight);
+}
+
+.text-m {
+  font-size: var(--fs-m);
+  line-height: var(--lh-text);
+}
+
+.text-m + .text-m {
+  margin-top: 0.8em;
+}
+
+.text-s,
+.caption {
+  font-size: var(--fs-s);
+  line-height: 1.45;
+}
+
+.label {
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  color: var(--muted);
+  margin-bottom: 0.9em;
+}
+
+* + .label {
+  margin-top: 2.4em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+/* ========================================================= 그리드 */
+.page {
+  padding: var(--nav-h) var(--pad-x) 10vh;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  column-gap: var(--gutter);
+  row-gap: calc(var(--gutter) * 3);
+  align-items: start;
+}
+
+.line + .line {
+  margin-top: var(--section-gap);
+}
+
+.col {
+  min-width: 0;
+}
+
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 760px) {
+  .col-3,
+  .col-4,
+  .col-6,
+  .col-8 {
+    grid-column: span 12;
+  }
+}
+
+/* ========================================================= 메뉴 */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  gap: 0.5em;
+  padding: var(--pad-top) var(--pad-x);
+  font-size: var(--fs-l);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* 배경 없이 텍스트만. 아래로 스크롤하면 위로 사라짐 */
+.nav.is-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.nav.is-hidden > * {
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.nav > :nth-child(-n + 2)::after {
+  content: ",";
+  color: var(--muted);
+}
+
+.nav > *:hover,
+.nav > .is-active {
+  color: var(--fg);
+}
+
+.nav-lang {
+  margin-left: auto;
+}
+
+/* ========================================================= INFO 오버레이 */
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background: var(--bg);
+  padding: var(--nav-h) var(--pad-x) 10vh;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+
+.info-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s;
+}
+
+.info-inner .line + .line {
+  margin-top: 10vh;
+}
+
+.designer .text-s {
+  margin-top: 0.6em;
+  color: var(--muted);
+}
+
+/* ========================================================= 미디어 */
+.media-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.media-frame img,
+.media-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-frame video {
+  position: absolute;
+  inset: 0;
+}
+
+/* 사진이 아직 없을 때 보이는 자리표시 */
+.media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.caption {
+  margin-top: 0.6em;
+}
+
+/* ========================================================= ARCHIVE */
+.archive {
+  margin-top: var(--section-gap);
+}
+
+.archive-tools {
+  display: flex;
+  justify-content: flex-end;
+  font-size: var(--fs-s);
+  color: var(--muted);
+  margin-bottom: 0.8em;
+}
+
+.archive-tools button:hover {
+  color: var(--fg);
+}
+
+.archive-item {
+  border-top: 1px solid var(--line);
+}
+
+.archive-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  column-gap: var(--gutter);
+  align-items: baseline;
+  width: 100%;
+  padding: 0.35em 0;
+  font-size: var(--fs-l);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+
+.archive-list:hover .archive-row {
+  color: var(--muted);
+}
+
+.archive-list .archive-row:hover,
+.archive-list .archive-row:focus-visible,
+.archive-item.is-open .archive-row {
+  color: var(--fg);
+}
+
+.archive-index,
+.archive-meta,
+.archive-group,
+.archive-date {
+  font-size: var(--fs-s);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.archive-index { grid-column: span 1; }
+.archive-title { grid-column: span 5; }
+.archive-meta  { grid-column: span 4; }
+.archive-group { grid-column: span 1; }
+.archive-date  { grid-column: span 1; text-align: right; }
+
+@media (max-width: 760px) {
+  .archive-index { grid-column: span 2; }
+  .archive-title { grid-column: span 10; }
+  .archive-meta,
+  .archive-group { display: none; }
+  .archive-date  { grid-column: 3 / span 10; text-align: left; }
+}
+
+.archive-body {
+  padding: 1.6em 0 4em;
+}
+
+/* 호버 커버 — 화면 오른쪽 아래에 고정 */
+.archive-covers {
+  position: fixed;
+  right: var(--pad-x);
+  bottom: var(--pad-top);
+  width: calc((100vw - var(--pad-x) * 2) / 12 * 3.5);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.archive-cover {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.archive-cover.is-visible {
+  opacity: 1;
+}
+
+@media (hover: none), (max-width: 760px) {
+  .archive-covers {
+    display: none;
+  }
+}
+
+.entry-text {
+  position: sticky;
+  top: var(--nav-h);
+}
+
+.notes li {
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  padding: 0.45em 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gutter);
+}
+
+@media (max-width: 760px) {
+  .entry-text {
+    position: static;
+  }
+}
+
+/* ========================================================= PICA 페이지
+   수치는 Figma 1920px 캔버스 값 × var(--u) — 화면 폭에 비례해 축소/확대 */
+.pica {
+  --gap: calc(20 * var(--u));
+  --side: calc(20 * var(--u));
+  --text-x: calc(36 * var(--u));
+  --t-name: max(20px, calc(30 * var(--u)));
+  --t-sub: max(14px, calc(20 * var(--u)));
+  --t-body: max(17px, calc(32 * var(--u)));
+  padding-bottom: 0;
+}
+
+.pica .media-frame {
+  background: #afafaf;
+}
+
+/* 히어로 */
+.pica-hero .media-frame {
+  aspect-ratio: 16 / 9;
+}
+
+/* 타이틀 · 컨셉 · 배경 */
+.pica-intro {
+  padding: calc(25 * var(--u)) var(--text-x) 0;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.pica-title {
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+}
+
+.pica-name {
+  font-size: var(--t-name);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pica-subtitle {
+  font-size: var(--t-sub);
+}
+
+.pica-meta {
+  margin-top: calc(93 * var(--u));
+  font-size: var(--t-sub);
+  color: var(--muted);
+}
+
+.pica-concept {
+  font-size: var(--t-body);
+}
+
+.pica-body {
+  margin-top: calc(169 * var(--u));
+  max-width: max(calc(1120 * var(--u)), 32em);
+  font-size: var(--t-body);
+}
+
+/* 2단 사진 (930 × 1068) */
+.pica-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: 0 var(--side);
+}
+
+.pica-row-1 {
+  margin-top: calc(123 * var(--u));
+}
+
+.pica-row-2 {
+  margin-top: calc(259 * var(--u));
+}
+
+/* 그래픽 4장 — 차례로 바뀜 */
+.pica-graphics {
+  position: relative;
+  aspect-ratio: 930 / 1068;
+  background: #fff;
+  overflow: hidden;
+}
+
+.pica-graphics img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0;
+  animation: pica-graphic 2.4s steps(1, end) infinite;
+  animation-delay: calc(var(--i) * 0.6s);
+}
+
+@keyframes pica-graphic {
+  0% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pica-graphics img { animation: none; }
+  .pica-graphics img:first-child { opacity: 1; }
+}
+
+/* 삼각대 — 왼쪽 389px 띄우고 오른쪽 끝까지 */
+.pica-tripod {
+  margin-top: calc(184 * var(--u));
+  padding-left: calc(389 * var(--u));
+}
+
+/* 사람 — 전체 폭 */
+.pica-person {
+  margin-top: calc(101 * var(--u));
+}
+
+/* 설치: 왼쪽 일러스트 스크롤, 오른쪽 영상 고정 */
+.pica-setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-top: calc(101 * var(--u));
+  align-items: start;
+}
+
+.pica-setup-steps {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  background: #fff;
+}
+
+.pica-setup-steps li {
+  position: absolute;
+}
+
+.pica-setup-steps img {
+  width: 100%;
+  height: auto;
+}
+
+.pica-setup-video {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  background: #fff;
+  overflow: hidden;
+}
+
+.pica-setup-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .pica {
+    --gap: 8px;
+    --side: 8px;
+    --text-x: 16px;
+  }
+
+  .pica-intro {
+    padding-top: 20px;
+  }
+
+  .pica-meta { margin-top: 48px; }
+  .pica-body { margin-top: 56px; }
+  .pica-row-1 { margin-top: 64px; }
+  .pica-row-2 { margin-top: 64px; }
+  .pica-tripod { margin-top: 64px; padding-left: 15vw; }
+  .pica-person { margin-top: 48px; }
+
+  .pica-pair {
+    grid-template-columns: 1fr;
+  }
+
+  /* 모바일: 영상을 위에 고정하고 일러스트가 아래에서 지나감 */
+  .pica-setup {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+    gap: 0;
+  }
+
+  .pica-setup-video {
+    grid-column: 1;
+    grid-row: 1;
+    height: 55svh;
+    z-index: 1;
+  }
+
+  .pica-setup-steps {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
