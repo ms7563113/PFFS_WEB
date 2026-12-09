@@ -249,9 +249,9 @@ video {
 /* 수치는 Figma 1920px 캔버스 값 × var(--u) */
 .info-inner {
   --side: calc(20 * var(--u));
-  --t-label: max(12px, calc(30 * var(--u)));
-  --t-name: max(17px, calc(40 * var(--u)));
-  --t-sub: max(14px, calc(30 * var(--u)));
+  --t-label: max(14px, calc(24 * var(--u)));
+  --t-name: max(14px, calc(24 * var(--u)));
+  --t-sub: max(14px, calc(24 * var(--u)));
   line-height: 1.2;
 }
 
@@ -263,12 +263,12 @@ video {
 }
 
 .info-block {
-  margin-top: calc(147 * var(--u));
+  margin-top: calc(110 * var(--u));
   padding: 0 var(--side);
 }
 
 .info-title + .info-block {
-  margin-top: calc(153 * var(--u));
+  margin-top: calc(120 * var(--u));
 }
 
 .info-label {
@@ -290,7 +290,8 @@ video {
 }
 
 .info-sub {
-  margin-top: calc(16 * var(--u));
+  white-space: pre-line;
+  margin-top: calc(8 * var(--u));
   max-width: calc(423 * var(--u));
   font-size: var(--t-sub);
   font-weight: 400;
@@ -361,138 +362,234 @@ video {
   margin-top: 0.6em;
 }
 
-/* ========================================================= ARCHIVE */
-.archive {
-  margin-top: var(--section-gap);
+/* ========================================================= ARCHIVE
+   수치는 Figma 1920px 캔버스 값 × var(--u) — PICA 페이지와 같은 방식 */
+.arc {
+  --side: calc(20 * var(--u));
+  --gap: calc(20 * var(--u));
+  --t-name: max(14px, calc(24 * var(--u)));
+  --t-body: max(17px, calc(32 * var(--u)));
+  padding: calc(var(--nav-h) + 4px) 0 calc(200 * var(--u));
+  line-height: 1.25;
 }
 
-.archive-tools {
-  display: flex;
-  justify-content: flex-end;
-  font-size: var(--fs-s);
-  color: var(--muted);
-  margin-bottom: 0.8em;
+.arc-head,
+.arc-chapter {
+  padding: 0 var(--side);
 }
 
-.archive-tools button:hover {
-  color: var(--fg);
+.arc-title {
+  font-size: max(40px, calc(92 * var(--u)));
+  font-weight: 400;
+  line-height: 1.2;
 }
 
-.archive-item {
-  border-top: 1px solid var(--line);
+.arc-lead {
+  margin-top: calc(40 * var(--u));
+  max-width: 28em;
+  font-size: var(--t-body);
+  white-space: pre-line;
 }
 
-.archive-item:last-child {
-  border-bottom: 1px solid var(--line);
+/* 챕터 목차 */
+.arc-toc {
+  margin-top: calc(120 * var(--u));
+  font-size: var(--t-name);
 }
 
-.archive-row {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  column-gap: var(--gutter);
-  align-items: baseline;
-  width: 100%;
-  padding: 0.35em 0;
-  font-size: var(--fs-l);
-  line-height: var(--lh-tight);
-  letter-spacing: -0.02em;
+.arc-toc li + li {
+  margin-top: 0.4em;
+}
+
+.arc-toc a {
+  display: inline-flex;
+  gap: 1.5em;
   transition: color 0.2s;
 }
 
-.archive-list:hover .archive-row {
+.arc-toc span {
   color: var(--muted);
 }
 
-.archive-list .archive-row:hover,
-.archive-list .archive-row:focus-visible,
-.archive-item.is-open .archive-row {
+.arc-toc:hover a {
+  color: var(--muted);
+}
+
+.arc-toc a:hover {
   color: var(--fg);
 }
 
-.archive-index,
-.archive-meta,
-.archive-group,
-.archive-date {
-  font-size: var(--fs-s);
-  letter-spacing: 0;
+/* 챕터 머리 */
+.arc-chapter {
+  margin-top: calc(260 * var(--u));
+  scroll-margin-top: var(--nav-h);
+}
+
+.arc-chapter-no {
+  font-size: var(--t-name);
   color: var(--muted);
 }
 
-.archive-index { grid-column: span 1; }
-.archive-title { grid-column: span 5; }
-.archive-meta  { grid-column: span 4; }
-.archive-group { grid-column: span 1; }
-.archive-date  { grid-column: span 1; text-align: right; }
-
-@media (max-width: 760px) {
-  .archive-index { grid-column: span 2; }
-  .archive-title { grid-column: span 10; }
-  .archive-meta,
-  .archive-group { display: none; }
-  .archive-date  { grid-column: 3 / span 10; text-align: left; }
+.arc-chapter-title {
+  margin-top: calc(12 * var(--u));
+  font-size: max(30px, calc(64 * var(--u)));
+  font-weight: 400;
+  line-height: 1.15;
 }
 
-.archive-body {
-  padding: 1.6em 0 4em;
+.arc-chapter-lead {
+  margin-top: calc(24 * var(--u));
+  font-size: var(--t-body);
+  color: var(--muted);
 }
 
-/* 호버 커버 — 화면 오른쪽 아래에 고정 */
-.archive-covers {
-  position: fixed;
-  right: var(--pad-x);
-  bottom: var(--pad-top);
-  width: calc((100vw - var(--pad-x) * 2) / 12 * 3.5);
-  z-index: 5;
-  pointer-events: none;
+/* 프로젝트 개요: 왼쪽 라벨 · 오른쪽 내용 (PICA 의 Structure 줄과 같은 비율) */
+.arc-facts {
+  margin-top: calc(100 * var(--u));
+  font-size: var(--t-body);
 }
 
-.archive-cover {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.archive-cover.is-visible {
-  opacity: 1;
-}
-
-@media (hover: none), (max-width: 760px) {
-  .archive-covers {
-    display: none;
-  }
-}
-
-.entry-text {
-  position: sticky;
-  top: var(--nav-h);
-}
-
-.notes li {
-  font-size: var(--fs-m);
-  line-height: 1.45;
-  padding: 0.45em 0;
+.arc-facts > div {
+  display: grid;
+  grid-template-columns: calc(287 * var(--u)) 1fr;
+  padding: calc(18 * var(--u)) 0;
   border-top: 1px solid var(--line);
 }
 
-.entry-media {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
+.arc-facts dt {
+  font-weight: 700;
 }
 
-.entry-grid {
+.arc-facts dd {
+  white-space: pre-line;
+}
+
+.arc-facts-label {
+  margin-top: calc(60 * var(--u));
+  padding-top: calc(18 * var(--u));
+  border-top: 1px solid var(--line);
+  font-size: var(--t-body);
+  font-weight: 700;
+}
+
+.arc-team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: calc(24 * var(--u));
+  font-size: var(--t-name);
+}
+
+.arc-team-role {
+  margin-top: 0.4em;
+  color: #838383;
+}
+
+/* 항목: 왼쪽 설명(고정) · 오른쪽 사진 — PICA 의 613 : 1247 비율 */
+.arc-entries {
+  margin-top: calc(100 * var(--u));
+}
+
+.arc-entry {
+  display: grid;
+  grid-template-columns: 613fr 1247fr;
+  gap: var(--gap);
+  align-items: start;
+  scroll-margin-top: var(--nav-h);
+}
+
+.arc-entry + .arc-entry {
+  margin-top: calc(200 * var(--u));
+}
+
+.arc-entry-text {
+  position: sticky;
+  top: calc(var(--nav-h) + 8px);
+  padding-right: calc(40 * var(--u));
+  font-size: var(--t-name);
+}
+
+.arc-entry-title {
+  font-size: var(--t-body);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.arc-entry-meta {
+  margin-top: 0.4em;
+  color: var(--muted);
+}
+
+.arc-entry-meta + .arc-entry-body,
+.arc-entry-meta + .arc-notes-label {
+  margin-top: 1.4em;
+}
+
+.arc-entry-body {
+  margin-top: 0.8em;
+  line-height: 1.45;
+}
+
+.arc-notes-label {
+  margin-top: 1.4em;
+  font-weight: 700;
+}
+
+.arc-notes {
+  margin-top: 0.5em;
+}
+
+.arc-notes li {
+  padding: 0.5em 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.arc-entry-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.arc-entry-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--gutter);
+  gap: var(--gap);
+}
+
+.arc .media-frame {
+  background: #afafaf;
+}
+
+.arc-reflection {
+  margin-top: calc(200 * var(--u));
+  max-width: 36em;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+
+.arc-reflection p + p {
+  margin-top: 1em;
 }
 
 @media (max-width: 760px) {
-  .entry-text {
-    position: static;
+  .arc {
+    --side: 16px;
+    --gap: 8px;
+    padding-bottom: 80px;
   }
+
+  .arc-lead { margin-top: 24px; }
+  .arc-toc { margin-top: 56px; }
+  .arc-chapter { margin-top: 96px; }
+  .arc-facts { margin-top: 48px; }
+  .arc-facts > div { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .arc-team { grid-template-columns: 1fr; gap: 16px; }
+  .arc-entries { margin-top: 48px; }
+  .arc-entry { grid-template-columns: 1fr; gap: 16px; }
+  .arc-entry + .arc-entry { margin-top: 72px; }
+  .arc-entry-text { position: static; padding-right: 0; }
+  .arc-reflection { margin-top: 72px; }
 }
 
 /* ========================================================= PICA 페이지

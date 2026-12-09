@@ -2,32 +2,21 @@ import type { L } from "@/lib/i18n";
 import type { MediaItem } from "@/lib/media";
 
 /**
- * ARCHIVE 콘텐츠 — 리스트의 한 줄 = 하나의 항목. 클릭하면 아래로 펼쳐집니다.
- * - id: 이미지 폴더 이름으로도 씁니다 → public/images/archive/<id>/...
- * - cover: 리스트에 마우스를 올렸을 때 뜨는 대표 이미지
- * - 순서를 바꾸려면 배열 순서만 바꾸면 됩니다.
+ * ARCHIVE 콘텐츠 — 디자인 과정을 5개 챕터로 나눠 위에서 아래로 읽는 구조
+ * - id: 이미지 폴더 이름으로도 씁니다 → public/images/archive/<id>/01.jpg ...
+ * - 항목 순서를 바꾸려면 chapters 안의 ids 배열 순서만 바꾸면 됩니다.
  */
-
-export type ArchiveGroup = "research" | "prototype" | "making" | "visual";
 
 export type ArchiveEntry = {
   id: string;
-  group: ArchiveGroup;
   title: L;
-  /** 리스트 오른쪽에 보이는 짧은 정보 (재료, 날짜 등) */
+  /** 제목 아래의 짧은 정보 (재료, 방식 등) */
   meta: L;
   date: string;
   body?: L[];
   /** 인사이트 / 문제점 같은 bullet */
   notes?: { label: L; items: L[] };
   media: MediaItem[];
-};
-
-export const groupLabels: Record<ArchiveGroup, L> = {
-  research: { ko: "리서치", en: "Research" },
-  prototype: { ko: "프로토타입", en: "Prototype" },
-  making: { ko: "제작", en: "Making" },
-  visual: { ko: "비주얼", en: "Visual" },
 };
 
 const img = (id: string, n: number, ratio = "3/2"): MediaItem => ({
@@ -38,15 +27,9 @@ const img = (id: string, n: number, ratio = "3/2"): MediaItem => ({
 const imgs = (id: string, count: number, ratio = "3/2") =>
   Array.from({ length: count }, (_, i) => img(id, i + 1, ratio));
 
-export const archiveIntro: L = {
-  ko: "0호기부터 최종 제품까지, PICA가 만들어진 과정의 기록.",
-  en: "From prototype no. 0 to the final product — a record of how PICA was made.",
-};
-
 export const archive: ArchiveEntry[] = [
   {
     id: "common-ground",
-    group: "research",
     title: { ko: "공통의 경험", en: "Our Common Ground" },
     meta: { ko: "주제 선정", en: "Topic" },
     date: "2026.09",
@@ -60,7 +43,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "journey",
-    group: "research",
     title: { ko: "피크닉 여정 분석", en: "Picnic Journey Analysis" },
     meta: { ko: "준비 → 귀가, 9단계", en: "Prepare → Return, 9 stages" },
     date: "2026.09",
@@ -83,7 +65,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "interview",
-    group: "research",
     title: { ko: "어린이대공원 인터뷰", en: "Field Interview, Children's Grand Park" },
     meta: { ko: "1–2인 피크니커 30팀", en: "30 solo / duo picnickers" },
     date: "2026.09.19",
@@ -97,7 +78,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "sketch",
-    group: "prototype",
     title: { ko: "스케치", en: "Sketch" },
     meta: { ko: "폼팩터, 작동 구조", en: "Form factor, mechanism" },
     date: "2026.09",
@@ -111,7 +91,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-00",
-    group: "prototype",
     title: { ko: "0호기", en: "No. 0" },
     meta: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" },
     date: "2026.09",
@@ -126,7 +105,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-01",
-    group: "prototype",
     title: { ko: "1호기", en: "No. 1" },
     meta: { ko: "알루미늄 파이프, PLA, 폴리에스터 옥스퍼드", en: "Aluminium pipe, PLA, polyester oxford" },
     date: "2026.10.08",
@@ -143,7 +121,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-02",
-    group: "prototype",
     title: { ko: "2호기", en: "No. 2" },
     meta: { ko: "알루미늄 파이프, 3D 프린팅", en: "Aluminium pipe, 3D printing" },
     date: "2026.10",
@@ -164,7 +141,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-03",
-    group: "prototype",
     title: { ko: "3호기", en: "No. 3" },
     meta: { ko: "나무 각재, 폴리에스터 옥스퍼드, 나사 — 1:1", en: "Timber, polyester oxford, screws — 1:1" },
     date: "2026.10",
@@ -179,7 +155,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-04",
-    group: "prototype",
     title: { ko: "4호기", en: "No. 4" },
     meta: { ko: "알루미늄 파이프, 3D 프린팅, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, bolts, nuts, timber" },
     date: "2026.10",
@@ -201,7 +176,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-05",
-    group: "prototype",
     title: { ko: "5호기", en: "No. 5" },
     meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill, newspaper" },
     date: "2026.10.15",
@@ -218,7 +192,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-06",
-    group: "prototype",
     title: { ko: "6호기", en: "No. 6" },
     meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 원단 — V1–V4", en: "Aluminium pipe, 3D printing, PC twill — V1–V4" },
     date: "2026.10.22",
@@ -235,7 +208,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "consult",
-    group: "making",
     title: { ko: "을지로 자문", en: "Euljiro Consultation" },
     meta: { ko: "파이프 절곡, 견적", en: "Pipe bending, quotes" },
     date: "2026.10",
@@ -257,7 +229,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "proto-08",
-    group: "prototype",
     title: { ko: "8호기", en: "No. 8" },
     meta: { ko: "자석 캐노피, 베이어닛 지지대, 돗자리 to 가방", en: "Magnetic canopy, bayonet support, mat-to-bag" },
     date: "2026.11",
@@ -278,7 +249,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "bag",
-    group: "making",
     title: { ko: "돗자리 to 가방", en: "Mat to Bag" },
     meta: { ko: "A–D안 테스트, 부자재", en: "Options A–D, hardware" },
     date: "2026.11",
@@ -292,7 +262,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "cmf",
-    group: "making",
     title: { ko: "CMF & 후가공", en: "CMF & Finishing" },
     meta: { ko: "원단, 샌드블라스트, 아노다이징", en: "Fabric, sandblasting, anodizing" },
     date: "2026.11",
@@ -306,7 +275,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "graphic",
-    group: "making",
     title: { ko: "그래픽 & 데칼", en: "Graphic & Decals" },
     meta: { ko: "실크스크린, 그래픽 스펙 시트", en: "Silkscreen, graphic spec sheet" },
     date: "2026.11",
@@ -320,7 +288,6 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "studio",
-    group: "visual",
     title: { ko: "스튜디오 촬영", en: "Studio Shoot" },
     meta: { ko: "제품 단독, 디테일, 조립", en: "Product, details, assembly" },
     date: "2026.11.26",
@@ -328,10 +295,93 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "outdoor",
-    group: "visual",
     title: { ko: "야외 촬영", en: "Outdoor Shoot" },
     meta: { ko: "이동, 설치, 사용", en: "Carry, setup, use" },
     date: "2026.11",
     media: imgs("outdoor", 6),
   },
 ];
+
+export const archiveHead = {
+  title: "Archive",
+  lead: {
+    ko: "디자인 과정을 살펴보는 페이지.\n어떤 관찰과 선택을 거쳤을까?",
+    en: "A look at the design process.\nWhat observations and choices got us here?",
+  } satisfies L,
+};
+
+export type ArchiveChapter = {
+  id: string;
+  title: L;
+  /** 챕터 한 줄 설명 */
+  lead: L;
+  /** 챕터에 들어가는 항목 id (위 archive 배열의 id) */
+  ids: string[];
+};
+
+/** 프로젝트 개요 — 팀원 역할은 info.ts 에서 가져옵니다 */
+export const overview = {
+  id: "overview",
+  title: { ko: "프로젝트 개요", en: "Project Overview" } satisfies L,
+  lead: {
+    ko: "진행 기간, 수업, 프로젝트 유형, 참여자와 역할",
+    en: "Period, course, project type, team and roles",
+  } satisfies L,
+  rows: [
+    { label: { ko: "진행 기간", en: "Period" }, value: { ko: "2026 가을학기", en: "Fall 2026" } },
+    {
+      label: { ko: "수업", en: "Course" },
+      value: {
+        ko: "제품폼펙터스튜디오(2)\n홍익대학교 산업디자인",
+        en: "Product Form Factor Studio (2)\nHongik University Industrial Design",
+      },
+    },
+    {
+      label: { ko: "유형", en: "Type" },
+      value: { ko: "제품 디자인 — 피크닉 아웃도어", en: "Product design — picnic outdoor gear" },
+    },
+  ] satisfies { label: L; value: L }[],
+  teamLabel: { ko: "참여자와 역할", en: "Team & Roles" } satisfies L,
+};
+
+export const chapters: ArchiveChapter[] = [
+  {
+    id: "observation",
+    title: { ko: "관찰과 문제 발견", en: "Observation & Problem Finding" },
+    lead: {
+      ko: "인터뷰와 분석을 거쳐 피크닉의 불편을 찾아낸 과정",
+      en: "Interviews and analysis that surfaced the discomforts of picnicking",
+    },
+    ids: ["common-ground", "journey", "interview"],
+  },
+  {
+    id: "exploration",
+    title: { ko: "형태와 구조 탐색", en: "Form & Structure Exploration" },
+    lead: {
+      ko: "초기 스케치부터 형태 비교, 프로토타입까지 — 목업 중심",
+      en: "From first sketches and form comparisons to prototypes — mock-up driven",
+    },
+    ids: ["sketch", "proto-00", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
+  },
+  {
+    id: "making",
+    title: { ko: "소재와 제작", en: "Materials & Making" },
+    lead: {
+      ko: "소재를 고르고 부자재를 찾아 제품으로 만들어 간 과정",
+      en: "Choosing materials, finding hardware and making the real thing",
+    },
+    ids: ["consult", "bag", "cmf", "graphic"],
+  },
+  {
+    id: "result",
+    title: { ko: "최종 결과와 회고", en: "Final Result & Reflection" },
+    lead: {
+      ko: "완성된 PICA와 이번 프로젝트를 돌아보며",
+      en: "The finished PICA, and a look back at the project",
+    },
+    ids: ["studio", "outdoor"],
+  },
+];
+
+/** 회고 문구 — 비워 두면 화면에 나오지 않습니다. 문단별로 { ko, en } 을 추가하세요 */
+export const reflection: L[] = [];

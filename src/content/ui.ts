@@ -8,7 +8,5 @@ export const ui = {
     info: { ko: "Info", en: "Info" },
     close: { ko: "Close", en: "Close" },
   },
-  expandAll: { ko: "모두 펼치기", en: "Expand all" },
-  collapseAll: { ko: "모두 접기", en: "Collapse all" },
   all: { ko: "전체", en: "All" },
 } satisfies Record<string, L | Record<string, L>>;

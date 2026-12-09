@@ -23,7 +23,7 @@ export const info = {
         ko: "형태 시각화, 구조 설계, 베리에이션, 프로토타이핑",
         en: "Form visualisation, structural design, variations, prototyping",
       },
-      instagram: "@starr_h",
+      instagram: "@starrrr_h",
       email: "strongstar@gmail.com",
     },
     {
@@ -49,13 +49,14 @@ export const info = {
   ] satisfies { name: L; title: string; role: L; instagram: string; email: string }[],
 
   thanks: [
-    { name: { ko: "김성미", en: "Seongmi Kim" }, role: { ko: "제봉", en: "Sewing" } },
-    { name: { ko: "고건녕", en: "Geonnyeong Ko" }, role: { ko: "실크스크린", en: "Silkscreen" } },
-    { name: { ko: "임수미", en: "Sumi Im" }, role: { ko: "모델, 촬영 도움", en: "Model, photo assistance" } },
+    { name: { ko: "김성미", en: "KIM SUNGMI" }, role: { ko: "제봉", en: "Quilting" } },
+    { name: { ko: "고건녕", en: "KYLE KO" }, role: { ko: "실크스크린", en: "Silkscreen" } },
+    { name: { ko: "임수미", en: "LIM SUMI" }, role: { ko: "모델, 촬영 도움", en: "Model\nPhoto Assistant" } },
   ] satisfies { name: L; role: L }[],
 
+  /** 한글 페이지에서도 영어로 유지 */
   course: {
-    ko: "제품폼펙터스튜디오(2) 홍익대학교 산업디자인 2026 가을",
+    ko: "Product Form Factor Studio (2) Hongik University Industrial Design Fall 2026",
     en: "Product Form Factor Studio (2) Hongik University Industrial Design Fall 2026",
   } satisfies L,
 

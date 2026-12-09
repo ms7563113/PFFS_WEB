@@ -15,7 +15,7 @@ npm run build   # 배포 전 확인
 | 경로 | 내용 | 파일 |
 |---|---|---|
 | `/ko`, `/en` | PICA — 프로젝트 설명 | `src/app/[lang]/page.tsx` |
-| `/ko/archive`, `/en/archive` | ARCHIVE — 호기 + 프로세스 (펼치기) | `src/app/[lang]/archive/page.tsx` |
+| `/ko/archive`, `/en/archive` | ARCHIVE — 디자인 과정 5개 챕터 (개요 / 관찰 / 형태·구조 / 소재·제작 / 결과·회고) | `src/app/[lang]/archive/page.tsx` |
 | 메뉴의 Info | INFO — 디자이너 정보 (오버레이) | `src/components/InfoContent.tsx` |
 
 ## 텍스트 수정
@@ -23,7 +23,7 @@ npm run build   # 배포 전 확인
 코드를 건드리지 않고 `src/content/` 안의 파일만 고치면 됩니다. 모든 문구는 `{ ko: "...", en: "..." }` 한 쌍입니다.
 
 - `pica.ts` — PICA 페이지
-- `archive.ts` — ARCHIVE 항목 (배열 순서 = 화면 순서)
+- `archive.ts` — ARCHIVE 챕터와 항목 (`chapters`의 `ids` 순서 = 화면 순서, 회고 문구는 `reflection`)
 - `info.ts` — 디자이너 정보
 - `ui.ts` — 메뉴, 버튼 문구
 
