@@ -49,7 +49,7 @@ export const pica = {
   } satisfies MediaItem,
 
   grass: {
-    src: "/images/pica/grass.jpg",
+    src: "/images/pica/grass-wide.jpg",
     ratio: "930/1068",
     alt: { ko: "그늘이 드리운 잔디", en: "Shade falling on the grass" },
   } satisfies MediaItem,

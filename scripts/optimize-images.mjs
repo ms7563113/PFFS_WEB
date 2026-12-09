@@ -25,7 +25,8 @@ const jobs = [
   // 1748:10 — 삼각대 설치 (오른쪽으로 흘러나감) 1531×734
   { src: "images/삼각대 설치 _ 스튜디오_.jpg", out: "tripod.jpg", crop: [0, 792, 4840, 2320], width: 3200 },
   // 1752:602 — 잔디 930×1068
-  { src: "images/DSC02804 1.png", out: "grass.jpg", crop: [9280, 2519, 3443, 3954], width: 2048 },
+  // 원본이 업스케일본이라 Figma만큼 확대하면 흐려짐 → 같은 지점 중심으로 약 1.4배 넓게 자름
+  { src: "images/DSC02804 1.png", out: "grass-wide.jpg", crop: [8601, 1740, 4800, 5512], width: 2048 },
   // 1752:604 — 코어 디테일 930×1068
   { src: "images/코어디테일(4)_스튜디오_sellect.JPG", out: "core.jpg", crop: [118, 1601, 3773, 4333], width: 2048 },
   // 1752:713 — 사람 1920×615
