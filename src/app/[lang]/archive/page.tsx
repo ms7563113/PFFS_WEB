@@ -1,138 +1,78 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Media from "@/components/Media";
-import {
-  archive,
-  archiveHead,
-  chapters,
-  overview,
-  reflection,
-  type ArchiveEntry,
-} from "@/content/archive";
-import { info } from "@/content/info";
-import { hasLocale, t, type Locale } from "@/lib/i18n";
+import ArchiveBoard, { type BoardChapter, type BoardStep } from "@/components/ArchiveBoard";
+import { archive, archiveHead, archiveLabels, chapters, reflection } from "@/content/archive";
+import { hasLocale, t } from "@/lib/i18n";
+import { mediaExists } from "@/lib/media";
 
 export const metadata: Metadata = { title: "Archive" };
 
-const entryById = new Map(archive.map((e) => [e.id, e]));
-const no = (i: number) => String(i).padStart(2, "0");
-
-function Entry({ entry, lang }: { entry: ArchiveEntry; lang: Locale }) {
-  const [first, ...rest] = entry.media;
-  return (
-    <article className="arc-entry" id={entry.id}>
-      <div className="arc-entry-text">
-        <h3 className="arc-entry-title">{t(entry.title, lang)}</h3>
-        <p className="arc-entry-meta">{t(entry.meta, lang)}</p>
-        <p className="arc-entry-meta">{entry.date}</p>
-        {entry.body?.map((b) => (
-          <p key={b.en} className="arc-entry-body">
-            {t(b, lang)}
-          </p>
-        ))}
-        {entry.notes && (
-          <>
-            <p className="arc-notes-label">{t(entry.notes.label, lang)}</p>
-            <ul className="arc-notes">
-              {entry.notes.items.map((n) => (
-                <li key={n.en}>{t(n, lang)}</li>
-              ))}
-            </ul>
-          </>
-        )}
-      </div>
-      <div className="arc-entry-media">
-        {first && <Media item={first} lang={lang} sizes="(max-width: 760px) 100vw, 66vw" />}
-        {rest.length > 0 && (
-          <div className="arc-entry-grid">
-            {rest.map((m) => (
-              <Media key={m.src} item={m} lang={lang} sizes="(max-width: 760px) 50vw, 33vw" />
-            ))}
-          </div>
-        )}
-      </div>
-    </article>
-  );
-}
-
-function ChapterHead({ index, title, lead }: { index: number; title: string; lead: string }) {
-  return (
-    <header className="arc-chapter-head">
-      <p className="arc-chapter-no">{no(index)}</p>
-      <h2 className="arc-chapter-title">{title}</h2>
-      <p className="arc-chapter-lead">{lead}</p>
-    </header>
-  );
-}
-
-/** ARCHIVE — 디자인 과정을 5개 챕터로 위에서 아래로 읽는 페이지 (Figma 1920px 기준 수치) */
+/** ARCHIVE — 디자인 과정을 한 장의 보드로 보고, 단계에 마우스를 올리면 묶이고, 누르면 펼쳐지는 페이지 */
 export default async function ArchivePage({ params }: PageProps<"/[lang]/archive">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const toc = [
-    { id: overview.id, title: t(overview.title, lang) },
-    ...chapters.map((c) => ({ id: c.id, title: t(c.title, lang) })),
-  ];
+  const stageOf = new Map<string, string>();
+  const boardChapters: BoardChapter[] = chapters.map((c) => {
+    c.ids.forEach((id) => stageOf.set(id, c.stage));
+    return { id: c.id, stepIds: c.ids };
+  });
+
+  // 챕터 순서대로 전체 단계 번호를 매김
+  const ordered = chapters.flatMap((c) => c.ids).flatMap((id) => archive.find((e) => e.id === id) ?? []);
+  const steps: BoardStep[] = ordered.map((e, i) => ({
+    id: e.id,
+    no: i + 1,
+    title: t(e.title, lang),
+    titleEn: e.title.en,
+    meta: t(e.meta, lang),
+    date: e.date,
+    by: e.by ? t(e.by, lang) : "",
+    body: (e.body ?? []).map((b) => t(b, lang)),
+    notesLabel: e.notes ? t(e.notes.label, lang) : "",
+    notes: (e.notes?.items ?? []).map((n) => t(n, lang)),
+    stage: stageOf.get(e.id) ?? "",
+    facts: (e.facts ?? []).map((f) => ({ label: f.label, text: t(f.text, lang) })),
+    layout: e.layout,
+    images: e.media.map((m, k) => ({
+      src: m.src,
+      ratio: m.ratio ?? "3/2",
+      alt: `${t(e.title, lang)} ${k + 1}`,
+      exists: mediaExists(m.src),
+      frames: m.frames,
+    })),
+    // 보드에는 대표 사진만 (없는 번호는 무시) — 상세에는 전부
+    boardStill: e.boardStill ?? 0,
+    board: (e.board ?? e.media.map((_, k) => k)).filter((k) => k >= 0 && k < e.media.length),
+  }));
 
   return (
     <article className="arc">
       <header className="arc-head">
         <h1 className="arc-title">{archiveHead.title}</h1>
-        <p className="arc-lead">{t(archiveHead.lead, lang)}</p>
-        <ol className="arc-toc">
-          {toc.map((c, i) => (
-            <li key={c.id}>
-              <a href={`#${c.id}`}>
-                <span>{no(i + 1)}</span>
-                {c.title}
-              </a>
-            </li>
-          ))}
-        </ol>
       </header>
 
-      {/* 01 프로젝트 개요 */}
-      <section className="arc-chapter" id={overview.id}>
-        <ChapterHead index={1} title={t(overview.title, lang)} lead={t(overview.lead, lang)} />
-        <dl className="arc-facts">
-          {overview.rows.map((r) => (
-            <div key={r.label.en}>
-              <dt>{t(r.label, lang)}</dt>
-              <dd>{t(r.value, lang)}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="arc-facts-label">{t(overview.teamLabel, lang)}</p>
-        <div className="arc-team">
-          {info.designers.map((d) => (
-            <div key={d.name.en}>
-              <p>{t(d.name, lang)}</p>
-              <p className="arc-team-role">{t(d.role, lang)}</p>
-            </div>
-          ))}
-        </div>
+      {/* 보드 */}
+      <section className="arc-boardwrap">
+        <ArchiveBoard
+          chapters={boardChapters}
+          steps={steps}
+          labels={{
+            step: t(archiveLabels.step, lang),
+            date: t(archiveLabels.date, lang),
+            by: t(archiveLabels.by, lang),
+            close: t(archiveLabels.close, lang),
+          }}
+        />
       </section>
 
-      {/* 02–05 챕터 */}
-      {chapters.map((c, ci) => (
-        <section className="arc-chapter" id={c.id} key={c.id}>
-          <ChapterHead index={ci + 2} title={t(c.title, lang)} lead={t(c.lead, lang)} />
-          <div className="arc-entries">
-            {c.ids.map((id) => {
-              const entry = entryById.get(id);
-              return entry ? <Entry key={id} entry={entry} lang={lang} /> : null;
-            })}
-          </div>
-          {c.id === "result" && reflection.length > 0 && (
-            <div className="arc-reflection">
-              {reflection.map((r) => (
-                <p key={r.en}>{t(r, lang)}</p>
-              ))}
-            </div>
-          )}
-        </section>
-      ))}
+      {reflection.length > 0 && (
+        <div className="arc-reflection">
+          {reflection.map((r) => (
+            <p key={r.en}>{t(r, lang)}</p>
+          ))}
+        </div>
+      )}
     </article>
   );
 }

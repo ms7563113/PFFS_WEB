@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "images": "node scripts/optimize-images.mjs",
-    "video": "sh scripts/optimize-video.sh"
+    "video": "sh scripts/optimize-video.sh",
+    "archive": "node scripts/optimize-archive.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

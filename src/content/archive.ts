@@ -1,5 +1,8 @@
 import type { L } from "@/lib/i18n";
 import type { MediaItem } from "@/lib/media";
+import media from "./archive-media.json";
+
+const generated = media as Record<string, MediaItem[]>;
 
 /**
  * ARCHIVE 콘텐츠 — 디자인 과정을 5개 챕터로 나눠 위에서 아래로 읽는 구조
@@ -7,16 +10,42 @@ import type { MediaItem } from "@/lib/media";
  * - 항목 순서를 바꾸려면 chapters 안의 ids 배열 순서만 바꾸면 됩니다.
  */
 
+/** 상세 화면의 사진 한 칸 — 수치는 Figma 1920px 캔버스 값(px) */
+export type LayoutTile = {
+  /** media 번호 (0부터) */
+  k: number;
+  /** 칸(프레임)의 가로·세로 */
+  w: number;
+  h: number;
+  /** 칸 안에서 사진이 놓이는 위치와 크기 (프레임 왼쪽 위 기준). 칸보다 크면 잘려 보입니다. 생략하면 칸을 꽉 채움 */
+  box?: [x: number, y: number, w: number, h: number];
+  /** 칸 배경색 (검은 매트 등) */
+  bg?: string;
+};
+/** 한 줄에 놓이는 칸들. gap = 칸 사이 간격, top = 윗줄과의 간격 (px) */
+export type LayoutRow = { top: number; gap: number; tiles: LayoutTile[] };
+
 export type ArchiveEntry = {
   id: string;
   title: L;
   /** 제목 아래의 짧은 정보 (재료, 방식 등) */
   meta: L;
   date: string;
+  /** 누가 했는지 — 비워 두면 상세 화면에 "—"로 보입니다. 예: { ko: "강한별, 장민수", en: "Hanbyeol Kang, Minsu Jang" } */
+  by?: L;
+  /** "Label / 내용" 형태의 개요 줄들 (라벨은 굵게) */
+  facts?: { label: string; text: L }[];
+  /** 문단. 한 문단 안의 줄바꿈은 \n */
   body?: L[];
   /** 인사이트 / 문제점 같은 bullet */
   notes?: { label: L; items: L[] };
   media: MediaItem[];
+  /** 보드(메인)에 보여줄 대표 사진의 media 번호(0부터). 비우면 전부. 상세 화면에는 항상 전부 나옵니다 */
+  board?: number[];
+  /** 보드에서 플립북 타일이 보여줄 정지 프레임 번호(0부터). 보드에서는 움직이지 않고 이 한 장만 보입니다 */
+  boardStill?: number;
+  /** 상세 화면 사진 배치를 직접 지정 (Figma 시안대로). 없으면 가로 사진은 꽉 차게, 세로 사진은 둘씩 자동 배치 */
+  layout?: LayoutRow[];
 };
 
 const img = (id: string, n: number, ratio = "3/2"): MediaItem => ({
@@ -24,8 +53,12 @@ const img = (id: string, n: number, ratio = "3/2"): MediaItem => ({
   ratio,
 });
 
-const imgs = (id: string, count: number, ratio = "3/2") =>
-  Array.from({ length: count }, (_, i) => img(id, i + 1, ratio));
+/**
+ * 사진이 있으면(npm run archive 로 만든 archive-media.json) 실제 사진과 비율을, 없으면 자리표시를 씁니다.
+ * count / ratio 는 자리표시일 때만 쓰입니다.
+ */
+const imgs = (id: string, count: number, ratio = "3/2"): MediaItem[] =>
+  generated[id]?.length ? generated[id] : Array.from({ length: count }, (_, i) => img(id, i + 1, ratio));
 
 export const archive: ArchiveEntry[] = [
   {
@@ -68,13 +101,64 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "어린이대공원 인터뷰", en: "Field Interview, Children's Grand Park" },
     meta: { ko: "1–2인 피크니커 30팀", en: "30 solo / duo picnickers" },
     date: "2026.09.19",
-    body: [
+    by: { ko: "강한별, 김정재, 장민수", en: "Hanbyeol Kang, Jeongjae Kim, Minsu Jang" },
+    facts: [
       {
-        ko: "제품 방향을 정하기 전, 심층 인터뷰를 통해 실제 피크니커의 불편과 니즈, 사용 제품과 디자인 선호를 조사했다. 온라인·대면 설문으로 타깃층을 좁혀 진행했다.",
-        en: "Before fixing a direction, we interviewed real picnickers about their discomforts, needs, the gear they use and the designs they like — through on-site and online surveys focused on our target.",
+        label: "Survey Overview",
+        text: { ko: "어린이대공원 인터뷰 답사", en: "Field visit and interviews at Children's Grand Park" },
+      },
+      {
+        label: "Purpose",
+        text: {
+          ko: "제품 타겟층 파악 및 사용자 불편한 점 조사",
+          en: "Understand the target users and find their pain points",
+        },
+      },
+      {
+        label: "Participants",
+        text: { ko: "개인 혹은 2인 피크니커, 총 30팀", en: "Solo or duo picnickers, 30 groups in total" },
+      },
+      {
+        label: "Period",
+        text: { ko: "2026.09.19, 14:00-16:00/ 17:00-18:00", en: "2026.09.19, 14:00-16:00 / 17:00-18:00" },
+      },
+      {
+        label: "Method",
+        text: { ko: "온라인·대면 설문, 타겟층 한정적 조사", en: "Online and in-person surveys, limited to the target group" },
+      },
+    ],
+    body: [
+      { ko: "1~2인 피크니커 인터뷰 30팀", en: "Interviews with 30 groups of solo or duo picnickers" },
+      {
+        ko: "분석 후 사용자가 원하는 것, 브랜딩 방향 등을 구체화\n그늘막, 디자인, 조립 편의성 등의 니즈 파악",
+        en: "After analysis, we sharpened what users want and the branding direction\nNeeds found: shade, design, ease of assembly and more",
       },
     ],
     media: imgs("interview", 3),
+    // 보드(메인)에 올리는 대표 사진: 풍경 / 인터뷰하는 모습 / 인터뷰지 한 장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [5, 1, 8],
+    boardStill: 15,
+    // 상세 화면 배치 — Figma 시안 (사진 번호: 0 스크린샷, 1 DSC02796, 4 DSC02807, 5 DSC02876, 7 DSC02889, 8 인터뷰지 플립북)
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 1, w: 1168, h: 711, box: [-41, -104, 1378, 919] }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 8, w: 576, h: 761, box: [49, 43, 478, 676], bg: "#000" },
+          { k: 4, w: 576, h: 761, box: [-63, -383, 852, 1278], bg: "#000" },
+        ],
+      },
+      {
+        top: 60,
+        gap: 20,
+        tiles: [
+          { k: 0, w: 455, h: 523, box: [-123, 0, 701, 524], bg: "#959595" },
+          { k: 5, w: 693, h: 523, box: [-46, 0, 784, 523], bg: "#959595" },
+        ],
+      },
+      { top: 30, gap: 0, tiles: [{ k: 7, w: 1168, h: 509, box: [0, -135, 1168, 778] }] },
+    ],
   },
   {
     id: "sketch",
@@ -304,13 +388,11 @@ export const archive: ArchiveEntry[] = [
 
 export const archiveHead = {
   title: "Archive",
-  lead: {
-    ko: "디자인 과정을 살펴보는 페이지.\n어떤 관찰과 선택을 거쳤을까?",
-    en: "A look at the design process.\nWhat observations and choices got us here?",
-  } satisfies L,
 };
 
 export type ArchiveChapter = {
+  /** 상세 화면 "Step" 줄에 보이는 영어 단계 이름 */
+  stage: string;
   id: string;
   title: L;
   /** 챕터 한 줄 설명 */
@@ -319,34 +401,10 @@ export type ArchiveChapter = {
   ids: string[];
 };
 
-/** 프로젝트 개요 — 팀원 역할은 info.ts 에서 가져옵니다 */
-export const overview = {
-  id: "overview",
-  title: { ko: "프로젝트 개요", en: "Project Overview" } satisfies L,
-  lead: {
-    ko: "진행 기간, 수업, 프로젝트 유형, 참여자와 역할",
-    en: "Period, course, project type, team and roles",
-  } satisfies L,
-  rows: [
-    { label: { ko: "진행 기간", en: "Period" }, value: { ko: "2026 가을학기", en: "Fall 2026" } },
-    {
-      label: { ko: "수업", en: "Course" },
-      value: {
-        ko: "제품폼펙터스튜디오(2)\n홍익대학교 산업디자인",
-        en: "Product Form Factor Studio (2)\nHongik University Industrial Design",
-      },
-    },
-    {
-      label: { ko: "유형", en: "Type" },
-      value: { ko: "제품 디자인 — 피크닉 아웃도어", en: "Product design — picnic outdoor gear" },
-    },
-  ] satisfies { label: L; value: L }[],
-  teamLabel: { ko: "참여자와 역할", en: "Team & Roles" } satisfies L,
-};
-
 export const chapters: ArchiveChapter[] = [
   {
     id: "observation",
+    stage: "Research",
     title: { ko: "관찰과 문제 발견", en: "Observation & Problem Finding" },
     lead: {
       ko: "인터뷰와 분석을 거쳐 피크닉의 불편을 찾아낸 과정",
@@ -356,6 +414,7 @@ export const chapters: ArchiveChapter[] = [
   },
   {
     id: "exploration",
+    stage: "Exploration",
     title: { ko: "형태와 구조 탐색", en: "Form & Structure Exploration" },
     lead: {
       ko: "초기 스케치부터 형태 비교, 프로토타입까지 — 목업 중심",
@@ -365,6 +424,7 @@ export const chapters: ArchiveChapter[] = [
   },
   {
     id: "making",
+    stage: "Making",
     title: { ko: "소재와 제작", en: "Materials & Making" },
     lead: {
       ko: "소재를 고르고 부자재를 찾아 제품으로 만들어 간 과정",
@@ -374,6 +434,7 @@ export const chapters: ArchiveChapter[] = [
   },
   {
     id: "result",
+    stage: "Result",
     title: { ko: "최종 결과와 회고", en: "Final Result & Reflection" },
     lead: {
       ko: "완성된 PICA와 이번 프로젝트를 돌아보며",
@@ -385,3 +446,12 @@ export const chapters: ArchiveChapter[] = [
 
 /** 회고 문구 — 비워 두면 화면에 나오지 않습니다. 문단별로 { ko, en } 을 추가하세요 */
 export const reflection: L[] = [];
+
+/** 보드와 상세 화면의 라벨 */
+export const archiveLabels = {
+  step: { ko: "Step", en: "Step" } satisfies L,
+  date: { ko: "Date", en: "Date" } satisfies L,
+  by: { ko: "By", en: "By" } satisfies L,
+  chapter: { ko: "챕터", en: "Chapter" } satisfies L,
+  close: { ko: "Close", en: "Close" } satisfies L,
+};

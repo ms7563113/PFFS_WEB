@@ -7,6 +7,8 @@ export type MediaItem = {
   src: string;
   /** 가로/세로 비율. 예: "3/2", "4/5", "16/9" */
   ratio?: string;
+  /** 플립북: 이 사진들이 빠르게 넘어가며 하나의 타일로 보입니다 (첫 프레임 = src) */
+  frames?: string[];
   alt?: L;
   caption?: L;
 };
@@ -16,7 +18,6 @@ export function mediaExists(src: string) {
   return fs.existsSync(path.join(process.cwd(), "public", src));
 }
 
-/** next/image 품질 — next.config.ts 의 images.qualities 에 들어 있어야 함 */
-export const IMAGE_QUALITY = 90;
+export { IMAGE_QUALITY } from "./image-quality";
 
 export const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src);
