@@ -8,8 +8,6 @@ export default function InfoContent({ lang }: { lang: Locale }) {
 
   return (
     <div className="info-inner">
-      <h2 className="info-title">{info.title}</h2>
-
       <section className="info-block">
         <h3 className="info-label">{labels.designer}</h3>
         <div className="info-grid">

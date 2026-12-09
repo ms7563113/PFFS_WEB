@@ -29,7 +29,6 @@ export type BoardStep = {
   titleEn: string;
   meta: string;
   date: string;
-  by: string;
   body: string[];
   notesLabel: string;
   notes: string[];
@@ -49,7 +48,6 @@ export type BoardChapter = { id: string; stepIds: string[] };
 type Labels = {
   step: string;
   date: string;
-  by: string;
   close: string;
 };
 
@@ -62,6 +60,12 @@ const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 /** 인터뷰지처럼 여러 장을 아주 빠르게 넘겨 한 타일로 보여줍니다 (화면에 보일 때만 돌아감) */
 const FLIP_MS = 150;
+
+/** 보드에서는 세로 사진도 가로(3:2)로 잘라 보여줘 줄이 들쭉날쭉해지지 않게 함 */
+const isPortrait = (ratio: string) => {
+  const [w, h] = ratio.split("/").map(Number);
+  return w < h;
+};
 
 function FlipBook({
   frames,
@@ -455,7 +459,9 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                                 ratio: "3 / 2",
                                 frames: undefined,
                               }
-                            : im
+                            : isPortrait(im.ratio)
+                              ? { ...im, ratio: "3 / 2" }
+                              : im
                         }
                         matte={!!im.frames}
                         sizes="(max-width: 760px) 50vw, 14vw"
@@ -491,10 +497,6 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                 <div>
                   <dt>{labels.date}</dt>
                   <dd>{step.date}</dd>
-                </div>
-                <div>
-                  <dt>{labels.by}</dt>
-                  <dd>{step.by || "—"}</dd>
                 </div>
               </dl>
               {step.facts.length > 0 && (

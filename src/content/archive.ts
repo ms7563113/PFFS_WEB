@@ -31,8 +31,6 @@ export type ArchiveEntry = {
   /** 제목 아래의 짧은 정보 (재료, 방식 등) */
   meta: L;
   date: string;
-  /** 누가 했는지 — 비워 두면 상세 화면에 "—"로 보입니다. 예: { ko: "강한별, 장민수", en: "Hanbyeol Kang, Minsu Jang" } */
-  by?: L;
   /** "Label / 내용" 형태의 개요 줄들 (라벨은 굵게) */
   facts?: { label: string; text: L }[];
   /** 문단. 한 문단 안의 줄바꿈은 \n */
@@ -101,7 +99,6 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "어린이대공원 인터뷰", en: "Field Interview, Children's Grand Park" },
     meta: { ko: "1–2인 피크니커 30팀", en: "30 solo / duo picnickers" },
     date: "2026.09.19",
-    by: { ko: "강한별, 김정재, 장민수", en: "Hanbyeol Kang, Jeongjae Kim, Minsu Jang" },
     facts: [
       {
         label: "Survey Overview",
@@ -161,17 +158,67 @@ export const archive: ArchiveEntry[] = [
     ],
   },
   {
-    id: "sketch",
-    title: { ko: "스케치", en: "Sketch" },
-    meta: { ko: "폼팩터, 작동 구조", en: "Form factor, mechanism" },
-    date: "2026.09",
-    body: [
+    id: "softmock-up",
+    title: { ko: "소프트 목업", en: "Soft Mock-up" },
+    meta: { ko: "철사, 트레이싱지", en: "Wire, tracing paper" },
+    date: "2026.09.22",
+    facts: [
+      { label: "Material", text: { ko: "철사, 트레이싱지", en: "Wire and tracing paper" } },
       {
-        ko: "기본적인 폼팩터와 작동 구조를 스케치로 탐색했다. 운반할 때는 하나의 컴팩트한 볼륨, 현장에서는 펼쳐져 바닥과 지지 구조가 확장되는 형태.",
-        en: "We sketched the basic form factor and mechanism: one compact volume for carrying, which unfolds on site into a mat and a supporting structure.",
+        label: "Purpose",
+        text: { ko: "폼팩터 및 작동 구조 파악", en: "Understand the form factor and mechanism" },
       },
     ],
-    media: imgs("sketch", 4, "4/3"),
+    media: imgs("softmock-up", 5),
+    // 보드(메인)에 올리는 사진 5장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [0, 5, 8, 9, 11],
+    // 상세 화면 배치 (사진 번호는 파일 이름순: 0 DSC02963 … 11 DSC03105)
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 2, w: 576, h: 864 }, { k: 6, w: 576, h: 864 }] },
+      { top: 34, gap: 16, tiles: [{ k: 1, w: 576, h: 384 }, { k: 3, w: 576, h: 384 }] },
+      { top: 34, gap: 16, tiles: [{ k: 4, w: 576, h: 864 }, { k: 7, w: 576, h: 864 }] },
+      { top: 34, gap: 0, tiles: [{ k: 5, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 8, w: 576, h: 384 }, { k: 9, w: 576, h: 384 }] },
+      { top: 34, gap: 16, tiles: [{ k: 10, w: 576, h: 384 }, { k: 11, w: 576, h: 384 }] },
+    ],
+  },
+  {
+    id: "consult",
+    title: { ko: "1차 자문", en: "First Consultation, Euljiro" },
+    meta: { ko: "을지로, 파이프 절곡 견적", en: "Euljiro, pipe bending quote" },
+    date: "2026.09.23",
+    facts: [
+      {
+        label: "Purpose",
+        text: {
+          ko: "실제 가공의 제약과 가공 방식을 알아보기 위해 을지로 방문",
+          en: "Visited Euljiro to learn the limits and methods of real fabrication",
+        },
+      },
+      {
+        label: "Purchase",
+        text: {
+          ko: "샘플 알루미늄 파이프 (지름 16mm, 12mm) 각 1개",
+          en: "One sample aluminium pipe each (16mm and 12mm)",
+        },
+      },
+      { label: "Quote", text: { ko: "파이프 절곡 견적", en: "Pipe bending estimate" } },
+    ],
+    body: [
+      {
+        ko: "01 알루미늄 파이프는 3m 단위로 판매\n02 지름 16mm(5,000원), 12mm(4,000원)를 1개씩 구입, 무게 비교와 샘플로 사용 예정\n03 ㄱ자·ㄷ자 절곡은 쉽고 한 번에 가능하나, 3D 절곡이나 애매한 각도는 여분을 넉넉히 가져가야 함\n04 열처리되지 않은 알루미늄 파이프만 절곡 가능\n05 절곡하면 완전한 직각은 불가능하고, 반드시 R값이 생김\n06 스테인리스 파이프·환봉도 비교했으나 다소 무거움",
+        en: "01 Aluminium pipe is sold in 3m lengths\n02 Bought one each of 16mm (5,000 KRW) and 12mm (4,000 KRW) to compare weight and use as samples\n03 L- and U-shaped bends are easy and done in one go, but 3D bends or odd angles need plenty of spare length\n04 Only aluminium pipe that has not been heat-treated can be bent\n05 A bend can never be a perfect right angle — there is always a radius\n06 Stainless steel pipe and round bar were compared too, but are rather heavy",
+      },
+    ],
+    media: imgs("consult", 2),
+    // 보드(메인)에는 1장만 (가로로 잘라 보여줌)
+    board: [1],
+    // 상세 화면 배치 (0 DSC03136, 1 DSC03139, 2 DSC03144, 3 IMG_2642 메모)
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 1, w: 576, h: 864 }, { k: 2, w: 576, h: 864 }] },
+      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 864 }, { k: 3, w: 576, h: 768 }] },
+    ],
   },
   {
     id: "proto-00",
@@ -291,27 +338,6 @@ export const archive: ArchiveEntry[] = [
     media: imgs("proto-06", 3),
   },
   {
-    id: "consult",
-    title: { ko: "을지로 자문", en: "Euljiro Consultation" },
-    meta: { ko: "파이프 절곡, 견적", en: "Pipe bending, quotes" },
-    date: "2026.10",
-    body: [
-      {
-        ko: "스케치와 목업을 바탕으로 구조적 구현 가능성을 검토하고 견적을 받았다.",
-        en: "We reviewed structural feasibility with sketches and mock-ups, and got quotes.",
-      },
-    ],
-    notes: {
-      label: { ko: "배운 것", en: "Learned" },
-      items: [
-        { ko: "알루미늄 파이프는 3m 단위로 판매 — 16mm, 12mm 비교", en: "Aluminium pipe is sold in 3m lengths — compared 16mm and 12mm" },
-        { ko: "열처리되지 않은 파이프만 절곡 가능", en: "Only non-heat-treated pipe can be bent" },
-        { ko: "절곡 시 완전한 직각은 불가, 반드시 R값이 생김", en: "Bends always leave a radius — no perfect right angles" },
-      ],
-    },
-    media: imgs("consult", 2),
-  },
-  {
     id: "proto-08",
     title: { ko: "8호기", en: "No. 8" },
     meta: { ko: "자석 캐노피, 베이어닛 지지대, 돗자리 to 가방", en: "Magnetic canopy, bayonet support, mat-to-bag" },
@@ -386,10 +412,6 @@ export const archive: ArchiveEntry[] = [
   },
 ];
 
-export const archiveHead = {
-  title: "Archive",
-};
-
 export type ArchiveChapter = {
   /** 상세 화면 "Step" 줄에 보이는 영어 단계 이름 */
   stage: string;
@@ -420,7 +442,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "초기 스케치부터 형태 비교, 프로토타입까지 — 목업 중심",
       en: "From first sketches and form comparisons to prototypes — mock-up driven",
     },
-    ids: ["sketch", "proto-00", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
+    ids: ["softmock-up", "consult", "proto-00", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
   },
   {
     id: "making",
@@ -430,7 +452,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "소재를 고르고 부자재를 찾아 제품으로 만들어 간 과정",
       en: "Choosing materials, finding hardware and making the real thing",
     },
-    ids: ["consult", "bag", "cmf", "graphic"],
+    ids: ["bag", "cmf", "graphic"],
   },
   {
     id: "result",
@@ -451,7 +473,6 @@ export const reflection: L[] = [];
 export const archiveLabels = {
   step: { ko: "Step", en: "Step" } satisfies L,
   date: { ko: "Date", en: "Date" } satisfies L,
-  by: { ko: "By", en: "By" } satisfies L,
   chapter: { ko: "챕터", en: "Chapter" } satisfies L,
   close: { ko: "Close", en: "Close" } satisfies L,
 };

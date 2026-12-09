@@ -1,16 +1,20 @@
 {
-  "1차자문": [
+  "consult": [
     {
-      "src": "/images/archive/1차자문/01.jpg",
+      "src": "/images/archive/consult/01.jpg",
       "ratio": "1600/2400"
     },
     {
-      "src": "/images/archive/1차자문/02.jpg",
+      "src": "/images/archive/consult/02.jpg",
       "ratio": "1600/2400"
     },
     {
-      "src": "/images/archive/1차자문/03.jpg",
+      "src": "/images/archive/consult/03.jpg",
       "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/consult/04.jpg",
+      "ratio": "993/1323"
     }
   ],
   "interview": [
@@ -81,6 +85,56 @@
         "/images/archive/interview/flip-1/29.jpg",
         "/images/archive/interview/flip-1/30.jpg"
       ]
+    }
+  ],
+  "softmock-up": [
+    {
+      "src": "/images/archive/softmock-up/01.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/02.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/softmock-up/04.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/05.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/softmock-up/06.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/07.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/softmock-up/08.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/softmock-up/09.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/10.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/11.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/softmock-up/12.jpg",
+      "ratio": "2400/1600"
     }
   ]
 }

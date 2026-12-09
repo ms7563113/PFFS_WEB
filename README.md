@@ -39,7 +39,7 @@ PICA 페이지 사진은 팀이 보정한 원본에서 웹용으로 잘라 만�
 
 ## ARCHIVE 사진
 
-1. `_originals/archive/<단계 id>/` 폴더에 사진을 넣습니다 (폴더는 `common-ground`, `sketch`, `proto-00`~`proto-08`, `bag`, `studio` … 처럼 `src/content/archive.ts`의 id와 같은 이름으로 미리 만들어져 있습니다).
+1. `_originals/archive/<단계 id>/` 폴더에 사진을 넣습니다 (폴더는 `common-ground`, `softmock-up`, `consult`, `proto-00`~`proto-08`, `bag`, `studio` … 처럼 `src/content/archive.ts`의 id와 같은 이름으로 미리 만들어져 있습니다).
 2. `npm run archive` 를 실행하면 긴 변 2400px의 웹용 JPG가 `public/images/archive/<단계 id>/01.jpg …` 로 만들어지고, 사진 비율이 `src/content/archive-media.json`에 기록됩니다.
 3. 파일 이름 순서가 보드에 나오는 순서입니다. 사진이 없는 단계는 회색 자리표시로 남습니다.
 4. 단계 폴더 안의 **하위 폴더**(예: `interview/인터뷰지`)는 사진 여러 장이 따다다닥 빠르게 넘어가는 **플립북 타일 1개**가 됩니다 (파일 이름 순서 = 프레임 순서).

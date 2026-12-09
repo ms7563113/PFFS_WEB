@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArchiveBoard, { type BoardChapter, type BoardStep } from "@/components/ArchiveBoard";
-import { archive, archiveHead, archiveLabels, chapters, reflection } from "@/content/archive";
+import { archive, archiveLabels, chapters, reflection } from "@/content/archive";
 import { hasLocale, t } from "@/lib/i18n";
 import { mediaExists } from "@/lib/media";
 
@@ -27,7 +27,6 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
     titleEn: e.title.en,
     meta: t(e.meta, lang),
     date: e.date,
-    by: e.by ? t(e.by, lang) : "",
     body: (e.body ?? []).map((b) => t(b, lang)),
     notesLabel: e.notes ? t(e.notes.label, lang) : "",
     notes: (e.notes?.items ?? []).map((n) => t(n, lang)),
@@ -48,10 +47,6 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
 
   return (
     <article className="arc">
-      <header className="arc-head">
-        <h1 className="arc-title">{archiveHead.title}</h1>
-      </header>
-
       {/* 보드 */}
       <section className="arc-boardwrap">
         <ArchiveBoard
@@ -60,7 +55,6 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
           labels={{
             step: t(archiveLabels.step, lang),
             date: t(archiveLabels.date, lang),
-            by: t(archiveLabels.by, lang),
             close: t(archiveLabels.close, lang),
           }}
         />
