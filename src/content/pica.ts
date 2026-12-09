@@ -59,12 +59,14 @@ export const pica = {
 
   grass: {
     src: "/images/pica/grass-wide.jpg",
+    hover: "/images/pica/grass-hover.jpg",
     ratio: "930/1068",
     alt: { ko: "그늘이 드리운 잔디", en: "Shade falling on the grass" },
   } satisfies MediaItem,
 
   core: {
     src: "/images/pica/core.jpg",
+    hover: "/images/pica/core-hover.jpg",
     ratio: "930/1068",
     alt: { ko: "십자 조인트 코어 디테일", en: "Cross-joint core detail" },
   } satisfies MediaItem,

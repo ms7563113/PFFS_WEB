@@ -15,10 +15,11 @@ export default function Media({ item, lang, sizes = "100vw", preload }: Props) {
   const ratio = item.ratio ?? "3/2";
   const exists = mediaExists(item.src);
   const alt = item.alt ? t(item.alt, lang) : "";
+  const hover = item.hover && mediaExists(item.hover) ? item.hover : null;
 
   return (
     <figure className="media">
-      <div className="media-frame" style={{ aspectRatio: ratio }}>
+      <div className={`media-frame${hover ? " has-hover" : ""}`} style={{ aspectRatio: ratio }}>
         {!exists ? (
           <div className="media-placeholder">
             <span>{item.src}</span>
@@ -27,7 +28,21 @@ export default function Media({ item, lang, sizes = "100vw", preload }: Props) {
         ) : isVideo(item.src) ? (
           <video src={item.src} autoPlay muted loop playsInline preload="metadata" />
         ) : (
-          <Image src={item.src} alt={alt} fill sizes={sizes} quality={IMAGE_QUALITY} preload={preload} />
+          <>
+            <Image src={item.src} alt={alt} fill sizes={sizes} quality={IMAGE_QUALITY} preload={preload} />
+            {hover && (
+              <Image
+                className="media-hover"
+                src={hover}
+                alt=""
+                aria-hidden
+                fill
+                sizes={sizes}
+                quality={IMAGE_QUALITY}
+                loading="eager"
+              />
+            )}
+          </>
         )}
       </div>
       {item.caption && <figcaption className="caption">{t(item.caption, lang)}</figcaption>}

@@ -11,6 +11,8 @@ export type MediaItem = {
   frames?: string[];
   alt?: L;
   caption?: L;
+  /** 커서를 올리면 바뀌어 보일 사진 (같은 비율로 미리 잘라 둔 파일) */
+  hover?: string;
 };
 
 /** 빌드/렌더 시점에 public 폴더에 실제 파일이 있는지 확인 */
