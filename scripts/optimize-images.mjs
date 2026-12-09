@@ -29,7 +29,7 @@ const jobs = [
   // 1752:604 — 코어 디테일 930×1068
   { src: "images/코어디테일(4)_스튜디오_sellect.JPG", out: "core.jpg", crop: [118, 1601, 3773, 4333], width: 2048 },
   // 1752:713 — 사람 1920×615
-  { src: "images/Person_수정본.jpg", out: "person.jpg", crop: [0, 291, 11174, 3579], width: 3840 },
+  { src: "images/Person_수정본.jpg", out: "person-edited.jpg", crop: [0, 291, 11174, 3579], width: 3840 },
   // 1752:598 — 그래픽 4장 (반복 애니메이션)
   { src: "images/Frame 2147227990.png", out: "graphic-1.png", width: 2048 },
   { src: "images/Frame 2147227989.png", out: "graphic-2.png", width: 2048 },

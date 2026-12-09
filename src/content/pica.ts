@@ -61,7 +61,7 @@ export const pica = {
   } satisfies MediaItem,
 
   person: {
-    src: "/images/pica/person.jpg",
+    src: "/images/pica/person-edited.jpg",
     ratio: "1920/615",
     alt: { ko: "PICA 그늘 아래에서 책을 읽는 사람", en: "Reading in the shade of PICA" },
   } satisfies MediaItem,
