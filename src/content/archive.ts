@@ -413,69 +413,156 @@ export const archive: ArchiveEntry[] = [
   {
     id: "proto-03",
     title: { ko: "3호기", en: "No. 3" },
-    meta: { ko: "나무 각재, 폴리에스터 옥스퍼드, 나사 — 1:1", en: "Timber, polyester oxford, screws — 1:1" },
-    date: "2026.10",
-    notes: {
-      label: { ko: "인사이트", en: "Insight" },
-      items: [
-        { ko: "안정성 확보", en: "Stability achieved" },
-        { ko: "Y자 지지의 가능성 확인", en: "Y-shaped support proved viable" },
-      ],
-    },
+    meta: { ko: "나무 각재, 원단, 나사 — 1/2 목업", en: "Timber, fabric, screws — 1/2 mock-up" },
+    date: "2026.10.13",
+    facts: [
+      {
+        label: "Process",
+        text: {
+          ko: "초기 단계로 돌아가 폼팩터 스케치를 신속히 다시 진행하고, 기존 디자인과 비교·검토",
+          en: "Went back to the start, quickly re-sketched the form factor and compared it with the existing design",
+        },
+      },
+      {
+        label: "Purpose",
+        text: {
+          ko: "변경된 디자인을 채택해 1/2 크기 목재 목업을 제작하고, 전체적인 형태와 비율, 관절부 구조 확인",
+          en: "Adopted the revised design and built a half-size timber mock-up to check the overall form, proportions and joint structure",
+        },
+      },
+      {
+        label: "Focus",
+        text: {
+          ko: "간편함과 편의성보다 구조적으로 무리가 없도록 의도적으로 제작",
+          en: "Deliberately built for structural soundness rather than simplicity or convenience",
+        },
+      },
+      { label: "Material", text: { ko: "각재, 원단, 나사", en: "Timber, fabric, screws" } },
+    ],
     media: imgs("proto-03", 2),
+    // 보드(메인)에는 3장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [3, 5, 6],
+    // 0 스케치 베리에이션, 1 DSC03686, 2 DSC03732, 3 DSC04658, 4 DSC04663, 5 Frame 9, 6 Frame 12
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 768 }, { k: 5, w: 576, h: 768 }] },
+      { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 779 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 4, w: 576, h: 768, box: [0, -48, 576, 864] },
+          { k: 6, w: 576, h: 768 },
+        ],
+      },
+      { top: 34, gap: 16, tiles: [{ k: 1, w: 576, h: 864 }, { k: 2, w: 576, h: 864 }] },
+    ],
   },
   {
     id: "proto-04",
     title: { ko: "4호기", en: "No. 4" },
-    meta: { ko: "알루미늄 파이프, 3D 프린팅, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, bolts, nuts, timber" },
-    date: "2026.10",
-    body: [
+    meta: { ko: "알루미늄 파이프, 3D 프린팅, 테이프, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, tape, bolts, nuts, timber" },
+    date: "2026.10.14",
+    facts: [
       {
-        ko: "3호기의 안정성을 가져오되, 우리만의 색깔을 디자인에 녹여내 보자.",
-        en: "Keep the stability of No. 3, but make the design our own.",
+        label: "Focus",
+        text: {
+          ko: "3호기의 안정성은 가져오되, 우리만의 색깔을 디자인에 녹여내 보자",
+          en: "Keep the stability of No. 3, but bring our own character into the design",
+        },
+      },
+      {
+        label: "Material",
+        text: { ko: "알루미늄 파이프, 3D 프린팅, 테이프, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, tape, bolts, nuts, timber" },
       },
     ],
     notes: {
-      label: { ko: "문제점", en: "Issues" },
+      label: { ko: "Insight", en: "Insight" },
       items: [
-        { ko: "복잡한 조립 과정", en: "Complicated assembly" },
-        { ko: "수납 구조 미확보", en: "No storage structure" },
-        { ko: "안정성은 확보했지만 사용 편의성 부족", en: "Stable, but not easy to use" },
+        { ko: "01 복잡한 조립 과정", en: "01 Complicated assembly" },
+        { ko: "02 수납 구조 미확보", en: "02 No storage structure" },
+        { ko: "03 안정성은 확보했으나 사용 편의성 부족", en: "03 Stable, but not easy enough to use" },
       ],
     },
     media: imgs("proto-04", 2),
+    // 보드(메인)에는 3장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [4, 3, 2],
+    // 0 DSC03858, 1 DSC03859, 2 DSC03928 1, 3 DSC04827, 4 Group 677 1
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 864 }, { k: 1, w: 576, h: 864 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 2, w: 576, h: 864, box: [-12, 0, 601, 864], bg: "#000" },
+          { k: 3, w: 576, h: 864 },
+        ],
+      },
+      { top: 34, gap: 0, tiles: [{ k: 4, w: 1168, h: 764 }] },
+    ],
   },
   {
     id: "proto-05",
     title: { ko: "5호기", en: "No. 5" },
-    meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill, newspaper" },
+    meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric, newspaper" },
     date: "2026.10.15",
-    body: [{ ko: "어디까지 심플해질 수 있을까?", en: "How simple can it get?" }],
+    facts: [
+      {
+        label: "Focus",
+        text: { ko: "어디까지 심플해질 수 있을까?", en: "How simple can it get?" },
+      },
+      {
+        label: "Material",
+        text: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric, newspaper" },
+      },
+    ],
     notes: {
-      label: { ko: "인사이트", en: "Insight" },
+      label: { ko: "Insight", en: "Insight" },
       items: [
-        { ko: "안정성과 휴대성 겸비", en: "Both stable and portable" },
-        { ko: "조립 경험 분석", en: "Analysed the assembly experience" },
-        { ko: "십자 조인트의 사용", en: "Introduced the cross joint" },
+        { ko: "01 안정성과 휴대성을 겸비", en: "01 Both stable and portable" },
+        { ko: "02 조립 경험 분석", en: "02 Analysed the assembly experience" },
+        { ko: "03 십자 조인트의 사용", en: "03 Use of the cross joint" },
       ],
     },
     media: imgs("proto-05", 2),
+    board: [3, 1],
+    // 0 DSC04699, 1 DSC04703, 2 DSC04712, 3 Group 678 1
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 378, h: 567 }, { k: 1, w: 378, h: 567 }, { k: 2, w: 378, h: 567 }] },
+      { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 764 }] },
+    ],
   },
   {
     id: "proto-06",
     title: { ko: "6호기", en: "No. 6" },
-    meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 원단 — V1–V4", en: "Aluminium pipe, 3D printing, PC twill — V1–V4" },
+    meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric" },
     date: "2026.10.22",
-    body: [{ ko: "조립 과정을 편하게 하자.", en: "Make assembly effortless." }],
+    facts: [
+      {
+        label: "Focus",
+        text: { ko: "조립 과정을 편하게 하자", en: "Make the assembly easy" },
+      },
+      {
+        label: "Material",
+        text: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric" },
+      },
+    ],
     notes: {
-      label: { ko: "문제점", en: "Issues" },
+      label: { ko: "Insight", en: "Insight" },
       items: [
-        { ko: "돗자리 디테일 부족 (비율, 부자재)", en: "Mat lacks detail (proportion, hardware)" },
-        { ko: "다리 벌어짐 문제", en: "Legs splay apart" },
-        { ko: "형태는 안정권, 디테일 부족", en: "Form is settled, details are not" },
+        { ko: "01 돗자리 디테일 부족 (비율, 부자재)", en: "01 Mat lacks detail (proportion, trims)" },
+        { ko: "02 다리 벌어짐 문제", en: "02 Legs splay apart" },
+        { ko: "03 형태적으로는 안정권에 들었으나, 디테일 부족", en: "03 The form is settled, but the details are lacking" },
       ],
     },
-    media: imgs("proto-06", 3),
+    media: imgs("proto-06", 2),
+    board: [7, 0, 1],
+    // 0 DSC04729, 1 DSC04754, 2 DSC04755, 3 DSC04788, 4 DSC04812, 5 DSC04864, 6 DSC04872, 7 Frame 2147227563
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 378, h: 567 }, { k: 1, w: 378, h: 567 }, { k: 2, w: 378, h: 567 }] },
+      { top: 34, gap: 16, tiles: [{ k: 3, w: 378, h: 567 }, { k: 4, w: 378, h: 567 }, { k: 5, w: 378, h: 567 }] },
+      { top: 34, gap: 0, tiles: [{ k: 6, w: 1168, h: 657 }] },
+      { top: 34, gap: 0, tiles: [{ k: 7, w: 1168, h: 764 }] },
+    ],
   },
   {
     id: "proto-08",

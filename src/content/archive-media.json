@@ -193,6 +193,110 @@
       "ratio": "2400/1672"
     }
   ],
+  "proto-03": [
+    {
+      "src": "/images/archive/proto-03/01.jpg",
+      "ratio": "1801/2400"
+    },
+    {
+      "src": "/images/archive/proto-03/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-03/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-03/04.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/proto-03/05.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-03/06.jpg",
+      "ratio": "1216/1618"
+    },
+    {
+      "src": "/images/archive/proto-03/07.jpg",
+      "ratio": "1214/1618"
+    }
+  ],
+  "proto-04": [
+    {
+      "src": "/images/archive/proto-04/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-04/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-04/03.jpg",
+      "ratio": "1126/1618"
+    },
+    {
+      "src": "/images/archive/proto-04/04.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-04/05.jpg",
+      "ratio": "2400/1570"
+    }
+  ],
+  "proto-05": [
+    {
+      "src": "/images/archive/proto-05/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-05/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-05/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-05/04.jpg",
+      "ratio": "2400/1570"
+    }
+  ],
+  "proto-06": [
+    {
+      "src": "/images/archive/proto-06/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/04.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/05.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/06.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-06/07.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/proto-06/08.jpg",
+      "ratio": "2400/1570"
+    }
+  ],
   "softmock-up": [
     {
       "src": "/images/archive/softmock-up/01.jpg",
