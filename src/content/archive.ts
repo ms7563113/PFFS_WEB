@@ -221,54 +221,194 @@ export const archive: ArchiveEntry[] = [
     ],
   },
   {
+    id: "joint-workshop",
+    title: { ko: "조인트 워크샵", en: "Joint Workshop" },
+    meta: { ko: "쇼크 코드 연결구조, 조인트 디자인 발산", en: "Shock cord structure, joint ideas" },
+    date: "2026.09.30",
+    facts: [
+      {
+        label: "Study",
+        text: { ko: "쇼크 코드 연결구조 스터디", en: "Study of the shock cord connection structure" },
+      },
+      {
+        label: "Workshop",
+        text: {
+          ko: "각자 생각하는 조인트 디자인을 워크샵을 통해 발산",
+          en: "Each member diverged on their own joint designs through a workshop",
+        },
+      },
+    ],
+    media: imgs("joint-workshop", 4),
+    board: [0, 2, 1],
+    // 사진 번호: 0 DSC03178, 1 DSC03181, 2 DSC03192, 3 DSC03200
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 1, w: 1168, h: 779 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 0, w: 378, h: 567 },
+          { k: 2, w: 378, h: 567 },
+          { k: 3, w: 378, h: 567 },
+        ],
+      },
+    ],
+  },
+  {
     id: "proto-00",
     title: { ko: "0호기", en: "No. 0" },
     meta: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" },
-    date: "2026.09",
-    notes: {
-      label: { ko: "인사이트", en: "Insight" },
-      items: [
-        { ko: "휴먼 스케일 확인", en: "Checked human scale" },
-        { ko: "적정 차양막 높이 확인 — 1,000 / 1,550 / 700mm", en: "Found the right canopy height — 1,000 / 1,550 / 700mm" },
-      ],
-    },
-    media: imgs("proto-00", 2),
+    date: "2026.09.30",
+    facts: [
+      {
+        label: "Purpose",
+        text: {
+          ko: "실제 사이즈감을 체감하며 적정 사이즈 및 비례 확인",
+          en: "Felt the real scale to confirm the right size and proportions",
+        },
+      },
+      { label: "Check", text: { ko: "사용성 함께 체크", en: "Checked usability at the same time" } },
+      {
+        label: "Material",
+        text: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" },
+      },
+    ],
+    media: imgs("proto-00", 4),
+    board: [0], // 보드에는 1장만 (상세 화면에는 4장 모두)
+    // 사진 번호: 0 DSC03229, 1 DSC03233, 2 DSC03242, 3 DSC03258
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 779 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 1, w: 378, h: 567 },
+          { k: 2, w: 378, h: 567 },
+          { k: 3, w: 378, h: 567 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "joint-test",
+    title: { ko: "관절부 테스트", en: "Joint Test" },
+    meta: { ko: "도면, 스케치, 부품 조립", en: "Drawings, sketches, assembling parts" },
+    date: "2026.10.03 – 10.07",
+    facts: [
+      {
+        label: "Purpose",
+        text: { ko: "프로토타입 관절부 테스트", en: "Testing the joints of the prototype" },
+      },
+      {
+        label: "Method",
+        text: {
+          ko: "도면과 스케치로 조인트를 검토하고, 3D 프린팅 부품과 알루미늄 파이프를 조립해 테스트",
+          en: "Reviewed the joints in drawings and sketches, then tested them by assembling 3D-printed parts and aluminium pipe",
+        },
+      },
+    ],
+    body: [
+      {
+        ko: "01 고정 조인트가 헐거움 → 육각 조인트를 사각 또는 오각 조인트로 변경\n02 절곡 파트가 기울어짐 → 절곡부에 직각 보정 지지대를 추가하고, 파이프 절곡을 테스트\n03 연결부가 부러짐 → 연결부를 더 두껍게 하거나 심부에 황동봉을 넣어 강성 보강\n04 쇼크 코드 연결부 공차가 너무 좁음 → 공차를 0.2mm에서 0.5mm로 조정",
+        en: "01 Fixed joint is loose → changed the hexagonal joint to a square or pentagonal one\n02 Bent part leans → added a support that corrects the bend to a right angle, and tested pipe bending\n03 Joint snaps → make it thicker, or add a brass rod at the core to stiffen it\n04 Shock cord joint tolerance too tight → widened it from 0.2mm to 0.5mm",
+      },
+    ],
+    media: imgs("joint-test", 4),
+    // 보드(메인)에는 스케치 1장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [7],
+    // 0 도면, 1 DSC03330 부품, 2 DSC03355 조립, 3 DSC03362 파이프, 4 DSC03639 조인트, 5 스케치 띠, 6 Rhino, 7 스케치, 8 스케치
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 657 }] },
+      { top: 34, gap: 0, tiles: [{ k: 5, w: 1168, h: 186 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 6, w: 576, h: 605 },
+          { k: 8, w: 576, h: 405 },
+        ],
+      },
+      { top: 34, gap: 0, tiles: [{ k: 7, w: 1168, h: 746 }] },
+      { top: 34, gap: 0, tiles: [{ k: 1, w: 1168, h: 657 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 2, w: 378, h: 567 },
+          { k: 3, w: 378, h: 567 },
+          { k: 4, w: 378, h: 567 },
+        ],
+      },
+    ],
   },
   {
     id: "proto-01",
     title: { ko: "1호기", en: "No. 1" },
     meta: { ko: "알루미늄 파이프, PLA, 폴리에스터 옥스퍼드", en: "Aluminium pipe, PLA, polyester oxford" },
-    date: "2026.10.08",
-    notes: {
-      label: { ko: "문제점", en: "Issues" },
-      items: [
-        { ko: "프린팅 절곡부와 캐노피 중앙부 처짐", en: "Sagging at printed bends and canopy centre" },
-        { ko: "ㄷ자 구조로 무게중심이 앞으로 쏠림", en: "U-shaped frame tips the centre of gravity forward" },
-        { ko: "캐노피와 돗자리의 비례 불균형", en: "Canopy and mat out of proportion" },
-        { ko: "원형 조인트의 헛돌음", en: "Round joint spins freely" },
-      ],
-    },
+    date: "2026.10.03 – 10.07",
+    facts: [
+      {
+        label: "Purpose",
+        text: {
+          ko: "사전 테스트를 바탕으로 실물 사이즈 1호기 프로토타입 제작",
+          en: "Built a full-size No. 1 prototype based on the earlier tests",
+        },
+      },
+      {
+        label: "Method",
+        text: {
+          ko: "접고 펼칠 수 있는 목업을 먼저 제작하고, 작동 중 생긴 문제를 보완하며 구조를 개선",
+          en: "Built a foldable mock-up first, then improved the structure by fixing problems found in use",
+        },
+      },
+      {
+        label: "Assembly",
+        text: {
+          ko: "연결부가 뻑뻑해 조립이 불편했고, 파이프가 많아 어디서 시작할지, 중앙부와 하단부 중 무엇부터 조립할지 알기 어려움",
+          en: "Stiff joints made assembly awkward; with so many pipes it was unclear where to start — centre or base first",
+        },
+      },
+    ],
+    body: [
+      {
+        ko: "01 차양막이 길어 아래로 처짐 → 길이를 1100mm에서 700mm로, 하단부도 비율에 맞춰 1350mm에서 900mm로 줄이고 캐노피 조인트 각도를 95°로 수정\n02 차양막 패브릭이 처짐 → X자 뼈대를 추가해 캐노피 뼈대를 고정하고, 프레임을 바깥쪽으로 향하게 해 팽창하도록 설계",
+        en: "01 Canopy sags because it is too long → shortened 1100mm to 700mm and the base 1350mm to 900mm to keep proportion; canopy joint angle set to 95°\n02 Fabric sags → added an X-shaped frame to hold the canopy frame still, and angled the frame outward so it tensions the fabric",
+      },
+    ],
     media: imgs("proto-01", 3),
+    // 보드(메인)에는 1장만 — 목업 사진 (번호는 npm run archive 출력 순서, 0부터)
+    board: [3],
+    // 0 DSC03289, 1 DSC03292, 2 DSC03320, 3 DSC03643 목업, 4 Frame 12, 5 KakaoTalk 사진
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 864 }, { k: 1, w: 576, h: 864 }] },
+      { top: 34, gap: 0, tiles: [{ k: 2, w: 1168, h: 779 }] },
+      { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 781 }] },
+      { top: 34, gap: 16, tiles: [{ k: 4, w: 576, h: 768 }, { k: 5, w: 576, h: 768 }] },
+    ],
   },
   {
     id: "proto-02",
     title: { ko: "2호기", en: "No. 2" },
     meta: { ko: "알루미늄 파이프, 3D 프린팅", en: "Aluminium pipe, 3D printing" },
-    date: "2026.10",
-    body: [
+    date: "2026.10.11",
+    facts: [
       {
-        ko: "복잡해져도 괜찮으니, 구조적 안정성만 고려했다.",
-        en: "We only cared about structural stability — complexity was allowed.",
+        label: "Purpose",
+        text: { ko: "초기 형태의 비율 및 지지 구조 조정", en: "Adjusted the proportions and support structure of the first form" },
+      },
+      {
+        label: "Result",
+        text: { ko: "구조적 불안정성은 해소되지 않음", en: "The structural instability was not resolved" },
       },
     ],
-    notes: {
-      label: { ko: "문제점", en: "Issues" },
-      items: [
-        { ko: "ㄷ자 구조의 불안정성 미해결", en: "U-frame instability unresolved" },
-        { ko: "무게중심의 후방 이동 필요", en: "Centre of gravity needs to move back" },
-      ],
-    },
-    media: imgs("proto-02", 2),
+    body: [
+      {
+        ko: "더 나은 폼팩터를 찾기 위해 스케치 단계로 회귀하는 계기가 됨\n절곡부는 3D 프린팅으로 절대 버틸 수 없다는 것을 깨달은 계기",
+        en: "This led us back to sketching to look for a better form factor\nIt made us realise that a 3D-printed bend can never hold",
+      },
+    ],
+    media: imgs("proto-02", 1, "3/2"),
+    layout: [{ top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 814 }] }],
   },
   {
     id: "proto-03",
@@ -442,7 +582,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "초기 스케치부터 형태 비교, 프로토타입까지 — 목업 중심",
       en: "From first sketches and form comparisons to prototypes — mock-up driven",
     },
-    ids: ["softmock-up", "consult", "proto-00", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
+    ids: ["softmock-up", "consult", "joint-workshop", "proto-00", "joint-test", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
   },
   {
     id: "making",

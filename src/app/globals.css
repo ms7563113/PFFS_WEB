@@ -419,6 +419,7 @@ video {
 
 .arc-img img {
   object-fit: cover;
+  object-position: 50% 30%; /* 세로 사진을 가로로 자를 때 위쪽(얼굴·상단 구조)이 더 남도록 */
 }
 
 .arc-img.is-matte {

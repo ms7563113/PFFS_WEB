@@ -87,6 +87,112 @@
       ]
     }
   ],
+  "joint-test": [
+    {
+      "src": "/images/archive/joint-test/01.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/joint-test/02.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/joint-test/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/joint-test/04.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/joint-test/05.jpg",
+      "ratio": "680/1022"
+    },
+    {
+      "src": "/images/archive/joint-test/06.jpg",
+      "ratio": "1546/246"
+    },
+    {
+      "src": "/images/archive/joint-test/07.jpg",
+      "ratio": "1932/2030"
+    },
+    {
+      "src": "/images/archive/joint-test/08.jpg",
+      "ratio": "2131/1361"
+    },
+    {
+      "src": "/images/archive/joint-test/09.jpg",
+      "ratio": "1938/1361"
+    }
+  ],
+  "joint-workshop": [
+    {
+      "src": "/images/archive/joint-workshop/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/joint-workshop/02.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/joint-workshop/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/joint-workshop/04.jpg",
+      "ratio": "1600/2400"
+    }
+  ],
+  "proto-00": [
+    {
+      "src": "/images/archive/proto-00/01.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/proto-00/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-00/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-00/04.jpg",
+      "ratio": "1600/2400"
+    }
+  ],
+  "proto-01": [
+    {
+      "src": "/images/archive/proto-01/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-01/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/proto-01/03.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/proto-01/04.jpg",
+      "ratio": "1020/682"
+    },
+    {
+      "src": "/images/archive/proto-01/05.jpg",
+      "ratio": "1801/2400"
+    },
+    {
+      "src": "/images/archive/proto-01/06.jpg",
+      "ratio": "1800/2400"
+    }
+  ],
+  "proto-02": [
+    {
+      "src": "/images/archive/proto-02/01.jpg",
+      "ratio": "2400/1672"
+    }
+  ],
   "softmock-up": [
     {
       "src": "/images/archive/softmock-up/01.jpg",
