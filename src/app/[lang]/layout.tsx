@@ -32,6 +32,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     archive: t(ui.nav.archive, lang),
     info: t(ui.nav.info, lang),
     close: t(ui.nav.close, lang),
+    summary: t(ui.nav.summary, lang),
   };
 
   return (

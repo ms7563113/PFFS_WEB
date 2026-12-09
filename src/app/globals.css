@@ -222,6 +222,18 @@ video {
   margin-left: auto;
 }
 
+/* 메뉴 바로 아래: 단계마다 썸네일 하나만 보기 */
+.nav-summary {
+  position: absolute;
+  left: var(--pad-x);
+  top: calc(var(--pad-top) + var(--fs-l) * var(--lh-tight) + 16px);
+  font-size: var(--fs-s);
+}
+
+html[data-summary="on"] .arc-item[data-first="0"] {
+  display: none;
+}
+
 /* ========================================================= INFO 오버레이 */
 .info-overlay {
   position: fixed;
@@ -366,7 +378,7 @@ video {
 }
 
 .arc-board {
-  margin-top: calc(60 * var(--u));
+  margin-top: calc(100 * var(--u));
   padding: 0 var(--side);
 }
 
@@ -380,6 +392,19 @@ video {
   column-gap: calc(1.4rem * 0.7);
   row-gap: calc(100 * var(--u));
   align-items: start;
+}
+
+/* 한 단계의 타일들 — 서브그리드로 부모 열에 그대로 맞추고, 줄이 모자라면 단계째 다음 줄로 */
+.arc-step {
+  --span: var(--span-full, 2);
+  grid-column: span var(--span);
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+html[data-summary="on"] .arc-step {
+  --span: 2;
 }
 
 .arc-item {
@@ -590,6 +615,7 @@ video {
   .arc-boardwrap { margin-top: 32px; }
   .arc-board { margin-top: 32px; }
   .arc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 8px; row-gap: 40px; }
+  .arc-step { display: contents; }
   .arc-item-head { font-size: 11px; margin-bottom: 8px; }
   .arc-detail { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 8px); }
   .arc-detail-info { grid-column: auto; position: static; padding-right: 0; margin-bottom: 32px; }
@@ -948,4 +974,9 @@ video {
 
 .arc-flip img {
   object-fit: contain;
+}
+
+/* 상세 화면 타일에서는 프레임 가장자리가 타일 배경색과 이어지도록 */
+.arc-tile .arc-flip {
+  background: transparent;
 }

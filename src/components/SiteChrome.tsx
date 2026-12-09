@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
 
 type Props = {
   lang: Locale;
-  labels: { pica: string; archive: string; info: string; close: string };
+  labels: { pica: string; archive: string; info: string; close: string; summary: string };
   /** 서버에서 렌더한 INFO 오버레이 내용 */
   info: ReactNode;
 };
@@ -17,6 +17,7 @@ export default function SiteChrome({ lang, labels, info }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [summary, setSummary] = useState(false);
   const overlayY = useRef(0);
 
   // 아래로 스크롤하면 메뉴를 숨기고, 위로 올리면 다시 보여줌
@@ -63,9 +64,21 @@ export default function SiteChrome({ lang, labels, info }: Props) {
     };
   }, [open]);
 
+  const isArchive = pathname.startsWith(`/${lang}/archive`);
+
+  // Summary: 단계마다 썸네일 하나만 보이게 (CSS가 html[data-summary]를 보고 나머지를 숨김)
+  const summaryOn = summary && isArchive;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (summaryOn) root.dataset.summary = "on";
+    else delete root.dataset.summary;
+    return () => {
+      delete root.dataset.summary;
+    };
+  }, [summaryOn]);
+
   const other: Locale = lang === "ko" ? "en" : "ko";
   const switchHref = pathname.replace(/^\/(ko|en)(?=\/|$)/, `/${other}`) || `/${other}`;
-  const isArchive = pathname.startsWith(`/${lang}/archive`);
 
   return (
     <>
@@ -91,6 +104,19 @@ export default function SiteChrome({ lang, labels, info }: Props) {
         <Link href={switchHref} className="nav-lang" hrefLang={other}>
           {other === "en" ? "EN" : "KO"}
         </Link>
+        {isArchive && (
+          <button
+            type="button"
+            className={`nav-summary${summaryOn ? " is-active" : ""}`}
+            aria-pressed={summaryOn}
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: "instant" });
+              setSummary((v) => !v);
+            }}
+          >
+            {labels.summary}
+          </button>
+        )}
       </header>
 
       <div

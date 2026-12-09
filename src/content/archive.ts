@@ -42,6 +42,8 @@ export type ArchiveEntry = {
   board?: number[];
   /** 보드에서 플립북 타일이 보여줄 정지 프레임 번호(0부터). 보드에서는 움직이지 않고 이 한 장만 보입니다 */
   boardStill?: number;
+  /** 플립북 정지 프레임 뒤에 깔리는 색 (기본 검정 — 흰 문서용). 밝은 배경 렌더는 배경색에 맞추세요 */
+  boardMatte?: string;
   /** 상세 화면 사진 배치를 직접 지정 (Figma 시안대로). 없으면 가로 사진은 꽉 차게, 세로 사진은 둘씩 자동 배치 */
   layout?: LayoutRow[];
 };
@@ -192,7 +194,7 @@ export const archive: ArchiveEntry[] = [
     ],
     media: imgs("consult", 2),
     // 보드(메인)에는 1장만 (가로로 잘라 보여줌)
-    board: [1],
+    board: [1, 0],
     // 상세 화면 배치 (0 DSC03136, 1 DSC03139, 2 DSC03144, 3 IMG_2642 메모)
     layout: [
       { top: 0, gap: 16, tiles: [{ k: 1, w: 576, h: 864 }, { k: 2, w: 576, h: 864 }] },
@@ -587,7 +589,28 @@ export const archive: ArchiveEntry[] = [
         en: "We built the colour harmony around either the core or the fabric — sourcing fabric in Dongdaemun and finishing samples in Mullae.",
       },
     ],
-    media: imgs("cmf", 4),
+    media: imgs("cmf", 1),
+    // 보드: 색이 들어간 정지 프레임 한 장 (상세 화면에서는 따다다닥 넘어감)
+    board: [0],
+    boardStill: 14,
+    boardMatte: "#f1f1f1",
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 700, box: [294, -127, 675, 900], bg: "#f1f1f1" }] },
+    ],
+  },
+  {
+    id: "silkscreen",
+    title: { ko: "실크스크린", en: "Silkscreen" },
+    meta: { ko: "설명서·로고 인쇄", en: "Printing the guide and logo" },
+    date: "2026.11",
+    media: imgs("silkscreen", 4),
+    // 보드: 스크린 세척, 설명서 인쇄 (번호는 0부터)
+    board: [2, 0],
+    // 0 설명서 디테일, 1 설명서·파이프, 2 스크린 세척, 3 노광
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 2, w: 576, h: 768 }, { k: 3, w: 576, h: 768 }] },
+      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
+    ],
   },
   {
     id: "graphic",
@@ -607,7 +630,98 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "스튜디오 촬영", en: "Studio Shoot" },
     meta: { ko: "제품 단독, 디테일, 조립", en: "Product, details, assembly" },
     date: "2026.11.26",
-    media: imgs("studio", 6),
+    media: imgs("studio", 21),
+    // 보드: 제품 단독(13), 누워서 읽기(04), 가방(01) — 번호는 0부터. 겹치는 컷은 _originals/archive/studio/_unused 로 옮겨 뺐음
+    board: [13, 3, 0],
+    layout: [
+      {
+        top: 0,
+        gap: 16,
+        tiles: [
+          { k: 0, w: 576, h: 768, box: [-395, 0, 1365, 768] },
+          { k: 12, w: 576, h: 768, box: [0, -48, 576, 864] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 0,
+        tiles: [
+          { k: 13, w: 1168, h: 600, box: [-58, -92, 1285, 712] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 2, w: 378, h: 540, box: [0, -14, 378, 567] },
+          { k: 18, w: 378, h: 540, box: [0, 0, 378, 569] },
+          { k: 17, w: 378, h: 540, box: [0, 0, 378, 567] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 0,
+        tiles: [
+          { k: 3, w: 1168, h: 520, box: [-113, 0, 1453, 520] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 6, w: 378, h: 378, box: [-123, 0, 567, 378] },
+          { k: 1, w: 378, h: 378, box: [-189, 0, 567, 378] },
+          { k: 8, w: 378, h: 378, box: [-281, 0, 672, 378] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 10, w: 576, h: 768, box: [0, -26, 576, 1024] },
+          { k: 16, w: 576, h: 768, box: [0, -26, 576, 1024] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 0,
+        tiles: [
+          { k: 9, w: 1168, h: 657, box: [0, 0, 1168, 657] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 11, w: 576, h: 576, box: [-122, 0, 1024, 576] },
+          { k: 5, w: 576, h: 576, box: [-173, 0, 1024, 576] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 14, w: 576, h: 576, box: [-403, 0, 1440, 576] },
+          { k: 4, w: 576, h: 576, box: [-420, -92, 1415, 691] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 7, w: 378, h: 504, box: [-349, 0, 896, 504] },
+          { k: 15, w: 378, h: 504, box: [0, 0, 378, 567] },
+          { k: 20, w: 378, h: 504, box: [0, -17, 378, 672] },
+        ],
+      },
+      {
+        top: 34,
+        gap: 0,
+        tiles: [
+          { k: 19, w: 1168, h: 670, box: [0, 0, 1169, 670] },
+        ],
+      },
+    ],
   },
   {
     id: "outdoor",
@@ -658,7 +772,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "소재를 고르고 부자재를 찾아 제품으로 만들어 간 과정",
       en: "Choosing materials, finding hardware and making the real thing",
     },
-    ids: ["bag", "cmf", "graphic"],
+    ids: ["bag", "cmf", "silkscreen", "graphic"],
   },
   {
     id: "result",

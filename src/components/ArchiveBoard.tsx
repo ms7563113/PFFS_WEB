@@ -41,6 +41,7 @@ export type BoardStep = {
   board: number[];
   /** 보드에서 플립북 타일이 보여줄 정지 프레임 */
   boardStill: number;
+  boardMatte: string;
 };
 
 export type BoardChapter = { id: string; stepIds: string[] };
@@ -62,12 +63,6 @@ const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 const FLIP_MS = 150;
 // 블록 위에 이만큼 머물러야 나머지가 흐려짐
 const HOVER_DELAY = 400;
-
-/** 보드에서는 세로 사진도 가로(3:2)로 잘라 보여줘 줄이 들쭉날쭉해지지 않게 함 */
-const isPortrait = (ratio: string) => {
-  const [w, h] = ratio.split("/").map(Number);
-  return w < h;
-};
 
 function FlipBook({
   frames,
@@ -122,17 +117,19 @@ function Img({
   sizes,
   showPath,
   matte,
+  matteColor,
 }: {
   im: BoardImage;
   sizes: string;
   showPath?: boolean;
   /** 세로 문서(인터뷰지)를 검은 가로 박스 안에 넣어 보여줌 — 보드에서 혼자 길게 튀어나오지 않게 */
   matte?: boolean;
+  matteColor?: string;
 }) {
   return (
     <span
       className={`arc-img${matte ? " is-matte" : ""}`}
-      style={{ aspectRatio: im.ratio }}
+      style={{ aspectRatio: im.ratio, background: matte ? matteColor : undefined }}
       data-img=""
     >
       {im.exists ? (
@@ -443,7 +440,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
               {c.stepIds.flatMap((sid) => {
                 const s = byId.get(sid);
                 if (!s) return [];
-                return s.board.map((k, i) => {
+                const tiles = s.board.map((k, i) => {
                   const im = s.images[k];
                   return (
                     <button
@@ -451,6 +448,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                       key={`${sid}-${k}`}
                       data-step={sid}
                       data-k={k}
+                      data-first={i === 0 ? "1" : "0"}
                       className={`arc-item${hover && hover !== sid ? " is-dim" : ""}${active === sid ? " is-lifted" : ""}`}
                       onMouseEnter={() => enter(sid)}
                       onMouseLeave={leave}
@@ -470,16 +468,25 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                                 ratio: "3 / 2",
                                 frames: undefined,
                               }
-                            : isPortrait(im.ratio)
-                              ? { ...im, ratio: "3 / 2" }
-                              : im
+                            : /* 보드에서는 모든 사진을 3:2로 잘라 줄이 들쭉날쭉해지지 않게 함 */ { ...im, ratio: "3 / 2" }
                         }
                         matte={!!im.frames}
+                        matteColor={s.boardMatte}
                         sizes="(max-width: 760px) 50vw, 14vw"
                       />
                     </button>
                   );
                 });
+                // 한 단계는 한 덩어리로 줄바꿈: 줄 끝에서 타일이 쪼개져 다음 줄로 내려가지 않게
+                return (
+                  <div
+                    className="arc-step"
+                    key={sid}
+                    style={{ "--span-full": s.board.length * 2 } as React.CSSProperties}
+                  >
+                    {tiles}
+                  </div>
+                );
               })}
             </div>
           </div>

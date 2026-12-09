@@ -42,6 +42,7 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
     })),
     // 보드에는 대표 사진만 (없는 번호는 무시) — 상세에는 전부
     boardStill: e.boardStill ?? 0,
+    boardMatte: e.boardMatte ?? "#000",
     board: (e.board ?? e.media.map((_, k) => k)).filter((k) => k >= 0 && k < e.media.length),
   }));
 

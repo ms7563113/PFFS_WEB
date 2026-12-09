@@ -7,6 +7,7 @@ export const ui = {
     archive: { ko: "Archive", en: "Archive" },
     info: { ko: "Info", en: "Info" },
     close: { ko: "Close", en: "Close" },
+    summary: { ko: "Summary", en: "Summary" },
   },
   all: { ko: "전체", en: "All" },
 } satisfies Record<string, L | Record<string, L>>;
