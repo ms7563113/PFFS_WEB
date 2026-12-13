@@ -1,5 +1,63 @@
 {
+  "bag": [
+    {
+      "src": "/images/archive/bag/01.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/bag/02.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/bag/03.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/bag/04.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/bag/05.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/bag/06.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag/07.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag/08.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag/flip-1/01.jpg",
+      "ratio": "2400/1600",
+      "frames": [
+        "/images/archive/bag/flip-1/01.jpg",
+        "/images/archive/bag/flip-1/02.jpg",
+        "/images/archive/bag/flip-1/03.jpg",
+        "/images/archive/bag/flip-1/04.jpg",
+        "/images/archive/bag/flip-1/05.jpg",
+        "/images/archive/bag/flip-1/06.jpg"
+      ]
+    }
+  ],
   "cmf": [
+    {
+      "src": "/images/archive/cmf/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/cmf/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/cmf/03.jpg",
+      "ratio": "2400/1600"
+    },
     {
       "src": "/images/archive/cmf/flip-1/01.jpg",
       "ratio": "1800/2400",
@@ -42,6 +100,11 @@
     {
       "src": "/images/archive/common-ground/01.jpg",
       "ratio": "2400/1445"
+    },
+    {
+      "src": "/images/archive/common-ground/video-01.jpg",
+      "ratio": "640/480",
+      "video": "/videos/archive/common-ground/01.mp4"
     }
   ],
   "consult": [
@@ -60,6 +123,24 @@
     {
       "src": "/images/archive/consult/04.jpg",
       "ratio": "993/1323"
+    }
+  ],
+  "graphic": [
+    {
+      "src": "/images/archive/graphic/01.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/graphic/02.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/graphic/03.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/graphic/04.jpg",
+      "ratio": "2400/1600"
     }
   ],
   "interview": [
@@ -186,6 +267,48 @@
     {
       "src": "/images/archive/joint-workshop/04.jpg",
       "ratio": "1600/2400"
+    }
+  ],
+  "outdoor": [
+    {
+      "src": "/images/archive/outdoor/01.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/03.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/04.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/05.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/06.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/07.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/08.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/09.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/10.jpg",
+      "ratio": "2400/1600"
     }
   ],
   "proto-00": [
@@ -340,6 +463,32 @@
     {
       "src": "/images/archive/proto-06/08.jpg",
       "ratio": "2400/1570"
+    }
+  ],
+  "proto-08": [
+    {
+      "src": "/images/archive/proto-08/01.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/proto-08/02.jpg",
+      "ratio": "1350/2400"
+    },
+    {
+      "src": "/images/archive/proto-08/03.jpg",
+      "ratio": "1350/2400"
+    },
+    {
+      "src": "/images/archive/proto-08/04.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/proto-08/05.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/proto-08/06.jpg",
+      "ratio": "2400/1350"
     }
   ],
   "silkscreen": [

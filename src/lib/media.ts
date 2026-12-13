@@ -9,6 +9,8 @@ export type MediaItem = {
   ratio?: string;
   /** 플립북: 이 사진들이 빠르게 넘어가며 하나의 타일로 보입니다 (첫 프레임 = src) */
   frames?: string[];
+  /** 영상 파일 경로 (src 는 포스터 사진). 상세 화면에서 소리와 함께 재생됩니다 */
+  video?: string;
   alt?: L;
   caption?: L;
   /** 커서를 올리면 바뀌어 보일 사진 (같은 비율로 미리 잘라 둔 파일) */

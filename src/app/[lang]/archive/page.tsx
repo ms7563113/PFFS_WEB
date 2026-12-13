@@ -39,6 +39,8 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
       alt: `${t(e.title, lang)} ${k + 1}`,
       exists: mediaExists(m.src),
       frames: m.frames,
+      frameMs: e.flipMs,
+      video: m.video,
     })),
     // 보드에는 대표 사진만 (없는 번호는 무시) — 상세에는 전부
     boardStill: e.boardStill ?? 0,

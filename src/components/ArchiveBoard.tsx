@@ -18,6 +18,10 @@ export type BoardImage = {
   alt: string;
   exists: boolean;
   frames?: string[];
+  /** 플립북 한 장이 머무는 시간(ms). 없으면 기본값 */
+  frameMs?: number;
+  /** 영상 파일 (src 는 포스터) */
+  video?: string;
 };
 
 export type BoardStep = {
@@ -68,10 +72,12 @@ function FlipBook({
   frames,
   alt,
   sizes,
+  ms = FLIP_MS,
 }: {
   frames: string[];
   alt: string;
   sizes: string;
+  ms?: number;
 }) {
   const [i, setI] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
@@ -85,7 +91,7 @@ function FlipBook({
       if (e.isIntersecting)
         timer = window.setInterval(
           () => setI((n) => (n + 1) % frames.length),
-          FLIP_MS,
+          ms,
         );
     });
     io.observe(el);
@@ -93,7 +99,7 @@ function FlipBook({
       io.disconnect();
       window.clearInterval(timer);
     };
-  }, [frames.length]);
+  }, [frames.length, ms]);
   return (
     <span className="arc-flip" ref={ref}>
       {frames.map((src, k) => (
@@ -109,6 +115,25 @@ function FlipBook({
         />
       ))}
     </span>
+  );
+}
+
+/** 영상: 소리 포함. 타일을 눌러 열었을 때는 바로 재생을 시도하고, 브라우저가 막으면 재생 버튼으로 켭니다 */
+function VideoPlayer({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    ref.current?.play().catch(() => {});
+  }, []);
+  return (
+    <video
+      ref={ref}
+      className="arc-video"
+      src={src}
+      poster={poster}
+      controls
+      playsInline
+      preload="metadata"
+    />
   );
 }
 
@@ -133,8 +158,10 @@ function Img({
       data-img=""
     >
       {im.exists ? (
-        im.frames ? (
-          <FlipBook frames={im.frames} alt={im.alt} sizes={sizes} />
+        im.video ? (
+          <VideoPlayer src={im.video} poster={im.src} />
+        ) : im.frames ? (
+          <FlipBook frames={im.frames} alt={im.alt} sizes={sizes} ms={im.frameMs} />
         ) : (
           <Image
             src={im.src}
@@ -173,8 +200,10 @@ function Tile({ tile, im }: { tile: LayoutTile; im: BoardImage }) {
       >
         {!im.exists ? (
           <span className="arc-ph" />
+        ) : im.video ? (
+          <VideoPlayer src={im.video} poster={im.src} />
         ) : im.frames ? (
-          <FlipBook frames={im.frames} alt={im.alt} sizes={sizes} />
+          <FlipBook frames={im.frames} alt={im.alt} sizes={sizes} ms={im.frameMs} />
         ) : (
           <Image
             src={im.src}
@@ -468,9 +497,9 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                                 ratio: "3 / 2",
                                 frames: undefined,
                               }
-                            : /* 보드에서는 모든 사진을 3:2로 잘라 줄이 들쭉날쭉해지지 않게 함 */ { ...im, ratio: "3 / 2" }
+                            : /* 보드에서는 모든 사진을 3:2로 잘라 줄이 들쭉날쭉해지지 않게 함 (영상은 포스터 사진만) */ { ...im, ratio: "3 / 2", video: undefined }
                         }
-                        matte={!!im.frames}
+                        matte={!!im.frames && s.boardMatte !== "none"}
                         matteColor={s.boardMatte}
                         sizes="(max-width: 760px) 50vw, 14vw"
                       />
@@ -552,7 +581,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                       className="arc-row"
                       style={
                         {
-                          "--cols": row.tiles.map((t) => `${t.w}fr`).join(" "),
+                          "--cols": row.cols ?? row.tiles.map((t) => `${t.w}fr`).join(" "),
                           "--gap-x": `calc(${row.gap} * var(--u))`,
                           "--top": `calc(${row.top} * var(--u))`,
                         } as React.CSSProperties
