@@ -15,33 +15,39 @@ export const info = {
     course: "COURSE",
   },
 
+  /** 팀 소개 위 한 줄 — 함께한 작업. 아래 role 에는 각자 맡은 것만 적습니다 */
+  teamNote: {
+    ko: "리서치, 컨셉, 구조 설계, 베리에이션, 목업까지 셋이 함께했습니다.",
+    en: "Research, concept, structure, variations and mock-ups were done by all three of us.",
+  } satisfies L,
+
   designers: [
     {
       name: { ko: "강한별", en: "Hanbyeol Kang" },
       title: "Industrial Designer",
       role: {
-        ko: "형태 시각화, 구조 설계, 베리에이션, 프로토타이핑",
-        en: "Form visualisation, structural design, variations, prototyping",
+        ko: "가방, 그래픽·데칼",
+        en: "Bag, graphics & decals",
       },
       instagram: "@starrrr_h",
-      email: "strongstar@gmail.com",
+      email: "remon5766@gmail.com",
     },
     {
       name: { ko: "김정재", en: "Jeongjae Kim" },
       title: "Industrial Designer",
       role: {
-        ko: "프로토타이핑, 디자인 구체화, 렌더링, 디테일 개선, 부자재 검토",
-        en: "Prototyping, design development, rendering, detailing, hardware",
+        ko: "코어 디자인, 모델링",
+        en: "Core design, modelling",
       },
       instagram: "@jjae.1_9",
-      email: "jjae@gmail.com",
+      email: "jjraphael0109@gmail.com",
     },
     {
       name: { ko: "장민수", en: "Minsu Jang" },
       title: "Industrial Designer",
       role: {
-        ko: "촬영, 컨셉 기획, 방향 설정, 3D 프린팅, 원단 발품, 웹",
-        en: "Photography, concept, direction, 3D printing, fabric sourcing, web",
+        ko: "촬영, 아카이브·웹, 3D 프린팅",
+        en: "Photography, archive & web, 3D printing",
       },
       instagram: "@mamins_00",
       email: "ms7563113@gmail.com",
@@ -49,7 +55,7 @@ export const info = {
   ] satisfies { name: L; title: string; role: L; instagram: string; email: string }[],
 
   thanks: [
-    { name: { ko: "김성미", en: "KIM SUNGMI" }, role: { ko: "제봉", en: "Quilting" } },
+    { name: { ko: "김성미", en: "KIM SUNGMI" }, role: { ko: "제봉", en: "Sewing" } },
     { name: { ko: "고건녕", en: "KYLE KO" }, role: { ko: "실크스크린", en: "Silkscreen" } },
     { name: { ko: "임수미", en: "LIM SUMI" }, role: { ko: "모델, 촬영 도움", en: "Model\nPhoto Assistant" } },
   ] satisfies { name: L; role: L }[],

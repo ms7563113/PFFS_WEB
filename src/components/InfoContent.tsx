@@ -10,6 +10,7 @@ export default function InfoContent({ lang }: { lang: Locale }) {
     <div className="info-inner">
       <section className="info-block">
         <h3 className="info-label">{labels.designer}</h3>
+        <p className="info-note">{t(info.teamNote, lang)}</p>
         <div className="info-grid">
           {info.designers.map((d) => (
             <div key={d.name.en}>

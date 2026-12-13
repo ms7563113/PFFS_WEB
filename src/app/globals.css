@@ -298,6 +298,11 @@ html[data-summary="on"] .arc-item[data-first="0"] {
   color: #838383;
 }
 
+.info-note {
+  margin-bottom: calc(32 * var(--u));
+  font-size: var(--t-name);
+}
+
 .info-name a:hover {
   text-decoration: underline;
 }
@@ -317,6 +322,10 @@ html[data-summary="on"] .arc-item[data-first="0"] {
 
   .info-grid {
     grid-template-columns: 1fr;
+  }
+
+  .info-note {
+    margin-bottom: 24px;
   }
 
   .info-sub {
