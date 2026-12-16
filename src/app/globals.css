@@ -736,17 +736,18 @@ html[data-summary="on"] .arc-step {
   .arc-board-chapter + .arc-board-chapter { margin-top: 56px; }
   .arc-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .arc-step,
-  html[data-summary="on"] .arc-step {
+  html:not([data-summary="off"]) .arc-step {
     grid-column: auto;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 6px;
   }
   .arc-item { grid-column: auto; }
   .arc-item-head { font-size: 11px; margin-bottom: 8px; }
-  /* Summary: 대표 사진만 2열로 */
-  html[data-summary="on"] .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
-  html[data-summary="on"] .arc-step { grid-template-columns: minmax(0, 1fr); }
-  html[data-summary="on"] .arc-item-head { white-space: normal; min-height: 2.6em; }
+  /* Summary: 대표 사진만 2열로. 폰에서는 이게 기본이고, 버튼으로 끄면 data-summary="off" */
+  html:not([data-summary="off"]) .arc-item[data-first="0"] { display: none; }
+  html:not([data-summary="off"]) .arc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  html:not([data-summary="off"]) .arc-step { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-summary="off"]) .arc-item-head { white-space: normal; min-height: 2.6em; }
   .arc-detail { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 8px); }
   .arc-detail-info { grid-column: auto; position: static; padding-right: 0; margin-bottom: 32px; }
   .arc-detail-images { grid-column: auto; row-gap: 8px; }

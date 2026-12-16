@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 
 type Props = {
@@ -12,12 +12,21 @@ type Props = {
   info: ReactNode;
 };
 
+const MOBILE = "(max-width: 760px)";
+const subscribeMobile = (cb: () => void) => {
+  const mq = window.matchMedia(MOBILE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
 /** 상단 고정 메뉴 + INFO 오버레이 */
 export default function SiteChrome({ lang, labels, info }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [summary, setSummary] = useState(false);
+  // null = 아직 누른 적 없음 → 폰에서는 켜짐, 데스크탑에서는 꺼짐
+  const [summary, setSummary] = useState<boolean | null>(null);
+  const isMobile = useSyncExternalStore(subscribeMobile, () => window.matchMedia(MOBILE).matches, () => false);
   const overlayY = useRef(0);
 
   // 아래로 스크롤하면 메뉴를 숨기고, 위로 올리면 다시 보여줌
@@ -67,15 +76,16 @@ export default function SiteChrome({ lang, labels, info }: Props) {
   const isArchive = pathname.startsWith(`/${lang}/archive`);
 
   // Summary: 단계마다 썸네일 하나만 보이게 (CSS가 html[data-summary]를 보고 나머지를 숨김)
-  const summaryOn = summary && isArchive;
+  // 누르기 전에는 속성을 두지 않음: 폰의 기본값은 CSS가 정해서, 스크립트가 뜨기 전에 전체 목록이 번쩍이지 않음
+  const summaryOn = isArchive && (summary ?? isMobile);
   useEffect(() => {
     const root = document.documentElement;
-    if (summaryOn) root.dataset.summary = "on";
+    if (isArchive && summary !== null) root.dataset.summary = summary ? "on" : "off";
     else delete root.dataset.summary;
     return () => {
       delete root.dataset.summary;
     };
-  }, [summaryOn]);
+  }, [isArchive, summary]);
 
   const other: Locale = lang === "ko" ? "en" : "ko";
   const switchHref = pathname.replace(/^\/(ko|en)(?=\/|$)/, `/${other}`) || `/${other}`;
@@ -111,7 +121,7 @@ export default function SiteChrome({ lang, labels, info }: Props) {
             aria-pressed={summaryOn}
             onClick={() => {
               window.scrollTo({ top: 0, behavior: "instant" });
-              setSummary((v) => !v);
+              setSummary(!summaryOn);
             }}
           >
             {labels.summary}
