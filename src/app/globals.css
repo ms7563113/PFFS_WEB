@@ -606,6 +606,8 @@ html[data-summary="on"] .arc-step {
 .arc-detail-body,
 .arc-detail-notes {
   max-width: calc(615 * var(--u));
+  line-height: 1.5;
+  letter-spacing: -0.02em;
 }
 
 .arc-detail-facts {

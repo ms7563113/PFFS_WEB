@@ -55,7 +55,7 @@ export const info = {
   ] satisfies { name: L; title: string; role: L; instagram: string; email: string }[],
 
   thanks: [
-    { name: { ko: "김성미", en: "KIM SUNGMI" }, role: { ko: "제봉", en: "Sewing" } },
+    { name: { ko: "김성미", en: "KIM SUNGMI" }, role: { ko: "재봉", en: "Sewing" } },
     { name: { ko: "고건녕", en: "KYLE KO" }, role: { ko: "실크스크린", en: "Silkscreen" } },
     { name: { ko: "임수미", en: "LIM SUMI" }, role: { ko: "모델, 촬영 도움", en: "Model\nPhoto Assistant" } },
   ] satisfies { name: L; role: L }[],

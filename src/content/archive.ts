@@ -98,33 +98,32 @@ export const archive: ArchiveEntry[] = [
     facts: [
       {
         label: "Survey Overview",
-        text: { ko: "어린이대공원 인터뷰 답사", en: "Field visit and interviews at Children's Grand Park" },
+        text: { ko: "어린이대공원 현장 조사 및 인터뷰", en: "Field research and interviews at Children's Grand Park" },
       },
       {
         label: "Purpose",
         text: {
-          ko: "제품 타겟층 파악 및 사용자 불편한 점 조사",
-          en: "Understand the target users and find their pain points",
+          ko: "주요 사용자층 파악 및 피크닉 중 불편 사항 조사",
+          en: "Identify the main user group and investigate discomforts during picnics",
         },
       },
       {
         label: "Participants",
-        text: { ko: "개인 혹은 2인 피크니커, 총 30팀", en: "Solo or duo picnickers, 30 groups in total" },
+        text: { ko: "1~2인 피크닉 이용객 총 30팀", en: "30 groups of solo or duo picnickers" },
       },
       {
         label: "Period",
-        text: { ko: "2026.09.19, 14:00-16:00/ 17:00-18:00", en: "2026.09.19, 14:00-16:00 / 17:00-18:00" },
+        text: { ko: "2026.09.19 14:00–16:00 / 17:00–18:00", en: "2026.09.19 14:00–16:00 / 17:00–18:00" },
       },
       {
         label: "Method",
-        text: { ko: "온라인·대면 설문, 타겟층 한정적 조사", en: "Online and in-person surveys, limited to the target group" },
+        text: { ko: "1~2인 피크닉 이용객 대상 온라인 및 대면 설문", en: "Online and in-person surveys of solo or duo picnickers" },
       },
     ],
     body: [
-      { ko: "1~2인 피크니커 인터뷰 30팀", en: "Interviews with 30 groups of solo or duo picnickers" },
       {
-        ko: "분석 후 사용자가 원하는 것, 브랜딩 방향 등을 구체화\n그늘막, 디자인, 조립 편의성 등의 니즈 파악",
-        en: "After analysis, we sharpened what users want and the branding direction\nNeeds found: shade, design, ease of assembly and more",
+        ko: "01 어린이대공원 내 1~2인 피크닉 이용객 30팀 인터뷰 진행\n02 그늘막의 필요성, 디자인 선호도 및 조립 편의성에 대한 요구 파악\n03 인터뷰 결과를 바탕으로 제품 및 브랜딩 방향 구체화",
+        en: "01 Interviewed 30 groups of solo or duo picnickers in Children's Grand Park\n02 Identified the need for shade, design preferences and demand for easy assembly\n03 Defined the product and branding direction from the interview findings",
       },
     ],
     media: imgs("interview", 3),
@@ -159,11 +158,8 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "철사, 트레이싱지", en: "Wire, tracing paper" },
     date: "2026.09.22",
     facts: [
-      { label: "Material", text: { ko: "철사, 트레이싱지", en: "Wire and tracing paper" } },
-      {
-        label: "Purpose",
-        text: { ko: "폼팩터 및 작동 구조 파악", en: "Understand the form factor and mechanism" },
-      },
+      { label: "Material", text: { ko: "철사, 트레이싱지", en: "Wire, tracing paper" } },
+      { label: "Purpose", text: { ko: "목업을 만들어 제품의 형태와 작동 방식 검토", en: "Built a mock-up to review the product's form and how it works" } },
     ],
     media: imgs("softmock-up", 5),
     // 보드(메인)에 올리는 사진 5장 (번호는 npm run archive 출력 순서, 0부터)
@@ -203,8 +199,8 @@ export const archive: ArchiveEntry[] = [
     ],
     body: [
       {
-        ko: "01 알루미늄 파이프는 3m 단위로 판매\n02 지름 16mm(5,000원), 12mm(4,000원)를 1개씩 구입, 무게 비교와 샘플로 사용 예정\n03 ㄱ자·ㄷ자 절곡은 쉽고 한 번에 가능하나, 3D 절곡이나 애매한 각도는 여분을 넉넉히 가져가야 함\n04 열처리되지 않은 알루미늄 파이프만 절곡 가능\n05 절곡하면 완전한 직각은 불가능하고, 반드시 R값이 생김\n06 스테인리스 파이프·환봉도 비교했으나 다소 무거움",
-        en: "01 Aluminium pipe is sold in 3m lengths\n02 Bought one each of 16mm (5,000 KRW) and 12mm (4,000 KRW) to compare weight and use as samples\n03 L- and U-shaped bends are easy and done in one go, but 3D bends or odd angles need plenty of spare length\n04 Only aluminium pipe that has not been heat-treated can be bent\n05 A bend can never be a perfect right angle — there is always a radius\n06 Stainless steel pipe and round bar were compared too, but are rather heavy",
+        ko: "01 알루미늄 파이프는 3m 단위로 판매\n02 무게 비교 및 샘플 제작을 위해 Ø16mm(5,000원), Ø12mm(4,000원) 각 1개씩 구매\n03 ㄱ자·ㄷ자 벤딩은 한 번에 가공 가능하며, 3차원 벤딩이나 각도에 따라 여분의 소재 필요\n04 방문 업체에서는 열처리되지 않은 알루미늄 파이프만 벤딩 가능\n05 스테인리스 파이프와 환봉도 비교했으나 알루미늄에 비해 다소 무거웠음",
+        en: "01 Aluminium pipe is sold in 3m lengths\n02 Bought one each of Ø16mm (5,000 KRW) and Ø12mm (4,000 KRW) to compare weight and make samples\n03 L- and U-shaped bends can be done in one go; 3D bends or certain angles need spare material\n04 The shop we visited can only bend aluminium pipe that has not been heat-treated\n05 We also compared stainless steel pipe and round bar, but they were heavier than aluminium",
       },
     ],
     media: imgs("consult", 2),
@@ -222,17 +218,8 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "쇼크 코드 연결구조, 조인트 디자인 발산", en: "Shock cord structure, joint ideas" },
     date: "2026.09.30",
     facts: [
-      {
-        label: "Study",
-        text: { ko: "쇼크 코드 연결구조 스터디", en: "Study of the shock cord connection structure" },
-      },
-      {
-        label: "Workshop",
-        text: {
-          ko: "각자 생각하는 조인트 디자인을 워크샵을 통해 발산",
-          en: "Each member diverged on their own joint designs through a workshop",
-        },
-      },
+      { label: "Study", text: { ko: "쇼크 코드로 파이프를 연결하는 구조 검토", en: "Reviewed a structure that connects pipes with shock cord" } },
+      { label: "Workshop", text: { ko: "팀원 각자가 구상한 조인트의 형태와 연결 방식을 공유하고 비교함", en: "Shared and compared the joint forms and connection methods each member came up with" } },
     ],
     media: imgs("joint-workshop", 4),
     board: [0, 2, 1],
@@ -256,17 +243,12 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" },
     date: "2026.09.30",
     facts: [
+      { label: "Material", text: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" } },
+    ],
+    body: [
       {
-        label: "Purpose",
-        text: {
-          ko: "실제 사이즈감을 체감하며 적정 사이즈 및 비례 확인",
-          en: "Felt the real scale to confirm the right size and proportions",
-        },
-      },
-      { label: "Check", text: { ko: "사용성 함께 체크", en: "Checked usability at the same time" } },
-      {
-        label: "Material",
-        text: { ko: "신문지, 알루미늄 파이프, 테이프, 낚싯줄", en: "Newspaper, aluminium pipe, tape, fishing line" },
+        ko: "01 실물 크기로 목업을 제작해 각 부분의 크기와 비례를 비교함\n02 목업을 직접 사용하며 불편한 점이 있는지 살펴봄",
+        en: "01 Built a full-size mock-up to compare the size and proportion of each part\n02 Used the mock-up ourselves to look for anything uncomfortable",
       },
     ],
     media: imgs("proto-00", 4),
@@ -291,22 +273,13 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "도면, 스케치, 부품 조립", en: "Drawings, sketches, assembling parts" },
     date: "2026.10.03 – 10.07",
     facts: [
-      {
-        label: "Purpose",
-        text: { ko: "프로토타입 관절부 테스트", en: "Testing the joints of the prototype" },
-      },
-      {
-        label: "Method",
-        text: {
-          ko: "도면과 스케치로 조인트를 검토하고, 3D 프린팅 부품과 알루미늄 파이프를 조립해 테스트",
-          en: "Reviewed the joints in drawings and sketches, then tested them by assembling 3D-printed parts and aluminium pipe",
-        },
-      },
+      { label: "Purpose", text: { ko: "조인트의 결합 상태와 강도 확인", en: "Check the fit and strength of the joints" } },
+      { label: "Method", text: { ko: "도면과 스케치로 구조를 검토한 뒤 3D 프린팅한 조인트와 알루미늄 파이프를 조립함", en: "Reviewed the structure in drawings and sketches, then assembled 3D-printed joints with aluminium pipe" } },
     ],
     body: [
       {
-        ko: "01 고정 조인트가 헐거움 → 육각 조인트를 사각 또는 오각 조인트로 변경\n02 절곡 파트가 기울어짐 → 절곡부에 직각 보정 지지대를 추가하고, 파이프 절곡을 테스트\n03 연결부가 부러짐 → 연결부를 더 두껍게 하거나 심부에 황동봉을 넣어 강성 보강\n04 쇼크 코드 연결부 공차가 너무 좁음 → 공차를 0.2mm에서 0.5mm로 조정",
-        en: "01 Fixed joint is loose → changed the hexagonal joint to a square or pentagonal one\n02 Bent part leans → added a support that corrects the bend to a right angle, and tested pipe bending\n03 Joint snaps → make it thicker, or add a brass rod at the core to stiffen it\n04 Shock cord joint tolerance too tight → widened it from 0.2mm to 0.5mm",
+        ko: "01 육각 조인트가 헐거워 사각형과 오각형 단면을 대안으로 검토함\n02 굽힌 부분이 기울어져 직각을 유지하는 지지대를 추가하고 파이프 벤딩을 테스트함\n03 연결부가 부러져 두께를 늘리거나 내부에 황동봉을 넣는 방안을 검토함\n04 쇼크 코드 연결부가 너무 빡빡해 공차를 0.2 mm에서 0.5 mm로 늘림",
+        en: "01 The hexagonal joint was loose, so we considered square and pentagonal sections instead\n02 The bent part leaned, so we added a support to hold a right angle and tested pipe bending\n03 The connection snapped, so we considered making it thicker or inserting a brass rod\n04 The shock cord connection was too tight, so we increased the tolerance from 0.2 mm to 0.5 mm",
       },
     ],
     media: imgs("joint-test", 4),
@@ -343,32 +316,13 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "알루미늄 파이프, PLA, 폴리에스터 옥스퍼드", en: "Aluminium pipe, PLA, polyester oxford" },
     date: "2026.10.03 – 10.07",
     facts: [
-      {
-        label: "Purpose",
-        text: {
-          ko: "사전 테스트를 바탕으로 실물 사이즈 1호기 프로토타입 제작",
-          en: "Built a full-size No. 1 prototype based on the earlier tests",
-        },
-      },
-      {
-        label: "Method",
-        text: {
-          ko: "접고 펼칠 수 있는 목업을 먼저 제작하고, 작동 중 생긴 문제를 보완하며 구조를 개선",
-          en: "Built a foldable mock-up first, then improved the structure by fixing problems found in use",
-        },
-      },
-      {
-        label: "Assembly",
-        text: {
-          ko: "연결부가 뻑뻑해 조립이 불편했고, 파이프가 많아 어디서 시작할지, 중앙부와 하단부 중 무엇부터 조립할지 알기 어려움",
-          en: "Stiff joints made assembly awkward; with so many pipes it was unclear where to start — centre or base first",
-        },
-      },
+      { label: "Purpose", text: { ko: "접고 펼 수 있는 실물 크기의 프로토타입 제작", en: "Build a full-size prototype that folds and unfolds" } },
+      { label: "Assembly", text: { ko: "연결부가 뻑뻑하고 파이프 수가 많아 중앙과 하단 중 어디부터 조립해야 할지 알기 어려웠음", en: "The connections were stiff, and with so many pipes it was hard to tell whether to start from the centre or the base" } },
     ],
     body: [
       {
-        ko: "01 차양막이 길어 아래로 처짐 → 길이를 1100mm에서 700mm로, 하단부도 비율에 맞춰 1350mm에서 900mm로 줄이고 캐노피 조인트 각도를 95°로 수정\n02 차양막 패브릭이 처짐 → X자 뼈대를 추가해 캐노피 뼈대를 고정하고, 프레임을 바깥쪽으로 향하게 해 팽창하도록 설계",
-        en: "01 Canopy sags because it is too long → shortened 1100mm to 700mm and the base 1350mm to 900mm to keep proportion; canopy joint angle set to 95°\n02 Fabric sags → added an X-shaped frame to hold the canopy frame still, and angled the frame outward so it tensions the fabric",
+        ko: "01 차양막이 아래로 처져 길이를 1,100 mm에서 700 mm로 줄임\n02 전체 비례에 맞춰 하단 길이를 1,350 mm에서 900 mm로 줄이고 캐노피 조인트 각도를 95°로 조정함\n03 원단이 팽팽하게 펴지도록 X자 지지대를 추가하고 프레임이 바깥쪽으로 벌어지게 설계함",
+        en: "01 The canopy sagged, so we shortened it from 1,100 mm to 700 mm\n02 To match the overall proportion, we shortened the base from 1,350 mm to 900 mm and set the canopy joint angle to 95°\n03 Added an X-shaped support and angled the frame outward so the fabric stays taut",
       },
     ],
     media: imgs("proto-01", 3),
@@ -388,19 +342,12 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "알루미늄 파이프, 3D 프린팅", en: "Aluminium pipe, 3D printing" },
     date: "2026.10.11",
     facts: [
-      {
-        label: "Purpose",
-        text: { ko: "초기 형태의 비율 및 지지 구조 조정", en: "Adjusted the proportions and support structure of the first form" },
-      },
-      {
-        label: "Result",
-        text: { ko: "구조적 불안정성은 해소되지 않음", en: "The structural instability was not resolved" },
-      },
+      { label: "Purpose", text: { ko: "1호기의 비례와 지지 구조 조정", en: "Adjust the proportions and support structure of No. 1" } },
     ],
     body: [
       {
-        ko: "더 나은 폼팩터를 찾기 위해 스케치 단계로 회귀하는 계기가 됨\n절곡부는 3D 프린팅으로 절대 버틸 수 없다는 것을 깨달은 계기",
-        en: "This led us back to sketching to look for a better form factor\nIt made us realise that a 3D-printed bend can never hold",
+        ko: "01 비례와 지지 구조를 바꾼 뒤에도 구조가 여전히 불안정했음\n02 3D 프린팅으로 제작한 절곡부가 하중을 견디지 못함\n03 스케치 단계로 돌아가 전체 형태와 지지 방식을 다시 검토함",
+        en: "01 The structure was still unstable after changing the proportions and supports\n02 The 3D-printed bends could not take the load\n03 We went back to sketching to rethink the overall form and support method",
       },
     ],
     media: imgs("proto-02", 1, "3/2"),
@@ -412,28 +359,14 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "나무 각재, 원단, 나사 — 1/2 목업", en: "Timber, fabric, screws — 1/2 mock-up" },
     date: "2026.10.13",
     facts: [
+      { label: "Focus", text: { ko: "구조적 안정성을 우선해 형태와 관절부 검토", en: "Review the form and joints with structural stability first" } },
+      { label: "Material", text: { ko: "목재 각재, 원단, 나사", en: "Timber battens, fabric, screws" } },
+    ],
+    body: [
       {
-        label: "Process",
-        text: {
-          ko: "초기 단계로 돌아가 폼팩터 스케치를 신속히 다시 진행하고, 기존 디자인과 비교·검토",
-          en: "Went back to the start, quickly re-sketched the form factor and compared it with the existing design",
-        },
+        ko: "01 새로 그린 스케치를 기존 안과 비교해 형태를 정함\n02 선택한 안을 1:2 축척의 목재 목업으로 제작해 전체 비례와 관절부 구조를 확인함",
+        en: "01 Chose the form by comparing new sketches with the existing design\n02 Built the chosen design as a 1:2 timber mock-up to check overall proportions and joint structure",
       },
-      {
-        label: "Purpose",
-        text: {
-          ko: "변경된 디자인을 채택해 1/2 크기 목재 목업을 제작하고, 전체적인 형태와 비율, 관절부 구조 확인",
-          en: "Adopted the revised design and built a half-size timber mock-up to check the overall form, proportions and joint structure",
-        },
-      },
-      {
-        label: "Focus",
-        text: {
-          ko: "간편함과 편의성보다 구조적으로 무리가 없도록 의도적으로 제작",
-          en: "Deliberately built for structural soundness rather than simplicity or convenience",
-        },
-      },
-      { label: "Material", text: { ko: "각재, 원단, 나사", en: "Timber, fabric, screws" } },
     ],
     media: imgs("proto-03", 2),
     // 보드(메인)에는 3장 (번호는 npm run archive 출력 순서, 0부터)
@@ -459,26 +392,15 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "알루미늄 파이프, 3D 프린팅, 테이프, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, tape, bolts, nuts, timber" },
     date: "2026.10.14",
     facts: [
+      { label: "Focus", text: { ko: "3호기의 안정성을 유지하면서 자연적인 무드를 디자인에 녹여냄", en: "Keep the stability of No. 3 while working a natural mood into the design" } },
+      { label: "Material", text: { ko: "알루미늄 파이프, 3D 프린팅 부품, 테이프, 볼트, 너트, 각재", en: "Aluminium pipe, 3D-printed parts, tape, bolts, nuts, timber battens" } },
+    ],
+    body: [
       {
-        label: "Focus",
-        text: {
-          ko: "3호기의 안정성은 가져오되, 우리만의 색깔을 디자인에 녹여내 보자",
-          en: "Keep the stability of No. 3, but bring our own character into the design",
-        },
-      },
-      {
-        label: "Material",
-        text: { ko: "알루미늄 파이프, 3D 프린팅, 테이프, 볼트, 너트, 각목", en: "Aluminium pipe, 3D printing, tape, bolts, nuts, timber" },
+        ko: "01 구조는 안정적이었으나 조립 과정이 복잡해 사용하기 불편했음\n02 사용 후 부품을 수납할 구조가 마련되지 않았음",
+        en: "01 The structure was stable, but the complicated assembly made it inconvenient to use\n02 There was no structure for storing the parts after use",
       },
     ],
-    notes: {
-      label: { ko: "Insight", en: "Insight" },
-      items: [
-        { ko: "01 복잡한 조립 과정", en: "01 Complicated assembly" },
-        { ko: "02 수납 구조 미확보", en: "02 No storage structure" },
-        { ko: "03 안정성은 확보했으나 사용 편의성 부족", en: "03 Stable, but not easy enough to use" },
-      ],
-    },
     media: imgs("proto-04", 2),
     // 보드(메인)에는 3장 (번호는 npm run archive 출력 순서, 0부터)
     board: [4, 3, 2],
@@ -502,23 +424,15 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric, newspaper" },
     date: "2026.10.15",
     facts: [
+      { label: "Focus", text: { ko: "구조 단순화", en: "Simplify the structure" } },
+      { label: "Material", text: { ko: "알루미늄 파이프, 3D 프린팅 부품, PC 트윌 30수 원단, 신문지", en: "Aluminium pipe, 3D-printed parts, PC twill 30s fabric, newspaper" } },
+    ],
+    body: [
       {
-        label: "Focus",
-        text: { ko: "어디까지 심플해질 수 있을까?", en: "How simple can it get?" },
-      },
-      {
-        label: "Material",
-        text: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단, 신문지", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric, newspaper" },
+        ko: "01 삼각대 구조를 활용해서 구조적 안정성과 단순함을 겸비함\n02 십자형 조인트를 적용하고 조립 과정을 단계별로 살펴봄\n03 직접 조립한 뒤 구조의 안정성과 휴대성을 확인함",
+        en: "01 A tripod structure gave us both structural stability and simplicity\n02 Applied a cross-shaped joint and examined the assembly step by step\n03 Assembled it ourselves to check stability and portability",
       },
     ],
-    notes: {
-      label: { ko: "Insight", en: "Insight" },
-      items: [
-        { ko: "01 안정성과 휴대성을 겸비", en: "01 Both stable and portable" },
-        { ko: "02 조립 경험 분석", en: "02 Analysed the assembly experience" },
-        { ko: "03 십자 조인트의 사용", en: "03 Use of the cross joint" },
-      ],
-    },
     media: imgs("proto-05", 2),
     board: [3, 1],
     // 0 DSC04699, 1 DSC04703, 2 DSC04712, 3 Group 678 1
@@ -533,23 +447,15 @@ export const archive: ArchiveEntry[] = [
     meta: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric" },
     date: "2026.10.22",
     facts: [
+      { label: "Focus", text: { ko: "조립 과정 간소화", en: "Streamline the assembly" } },
+      { label: "Material", text: { ko: "알루미늄 파이프, 3D 프린팅 부품, PC 트윌 30수 원단", en: "Aluminium pipe, 3D-printed parts, PC twill 30s fabric" } },
+    ],
+    body: [
       {
-        label: "Focus",
-        text: { ko: "조립 과정을 편하게 하자", en: "Make the assembly easy" },
-      },
-      {
-        label: "Material",
-        text: { ko: "알루미늄 파이프, 3D 프린팅, PC 트윌 30'S 원단", en: "Aluminium pipe, 3D printing, PC twill 30'S fabric" },
+        ko: "01 전체 형태는 어느 정도 정리됐으나 다리가 바깥쪽으로 벌어지는 문제가 남음\n02 돗자리의 비례와 부자재를 더 구체적으로 검토할 필요가 있었음",
+        en: "01 The overall form was largely settled, but the legs still splayed outward\n02 The mat's proportions and hardware needed closer review",
       },
     ],
-    notes: {
-      label: { ko: "Insight", en: "Insight" },
-      items: [
-        { ko: "01 돗자리 디테일 부족 (비율, 부자재)", en: "01 Mat lacks detail (proportion, trims)" },
-        { ko: "02 다리 벌어짐 문제", en: "02 Legs splay apart" },
-        { ko: "03 형태적으로는 안정권에 들었으나, 디테일 부족", en: "03 The form is settled, but the details are lacking" },
-      ],
-    },
     media: imgs("proto-06", 2),
     board: [7, 0, 1],
     // 0 DSC04729, 1 DSC04754, 2 DSC04755, 3 DSC04788, 4 DSC04812, 5 DSC04864, 6 DSC04872, 7 Frame 2147227563
@@ -565,10 +471,14 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "7호기", en: "No. 7" },
     meta: { ko: "코어 L자 베이어닛 마운트, 캐노피 자석 고정", en: "Core with L-shaped bayonet mount, magnetic canopy" },
     date: "2026.11.09 – 11.14",
+    facts: [
+      { label: "Focus", text: { ko: "중앙 코어의 형태와 캐노피 고정 방식 개선", en: "Improve the central core's form and the way the canopy is fixed" } },
+      { label: "Test", text: { ko: "야외에서 자석의 고정력과 차양 효과 확인", en: "Check magnet holding strength and shading outdoors" } },
+    ],
     body: [
       {
-        ko: "7호기에서 가장 크게 바뀐 것은 가운데 코어의 디자인과 캐노피를 고정하는 방식이다. 코어는 형상을 다시 설계하고 후방 지지대를 L자 베이어닛 마운트로 고정했으며, 캐노피는 프레임과 캐노피 안에 자석을 넣어 깔끔하게 결합되도록 했다. 또 공차를 수정하고 하단부 길이를 줄였고, 야외 테스트를 통해 자석 고정의 안정성과 차양 기능을 확인했다.",
-        en: "The two biggest changes in No. 7 are the design of the central core and the way the canopy is fixed. We redesigned the core so that the rear support locks in through an L-shaped bayonet mount, and placed magnets inside both the frame and the canopy for a clean attachment. We also corrected the tolerances and shortened the lower section, and confirmed in outdoor tests that the magnets hold and the canopy gives shade.",
+        ko: "01 중앙 코어를 다시 설계하고 후방 지지대를 L자형 베이어닛 마운트로 고정함\n02 프레임과 캐노피 안쪽에 자석을 넣어 두 부분이 서로 붙도록 함\n03 결합부의 공차를 조정하고 하단 길이를 줄임",
+        en: "01 Redesigned the central core and locked the rear support with an L-shaped bayonet mount\n02 Placed magnets inside the frame and the canopy so the two attach to each other\n03 Adjusted the tolerances at the connections and shortened the lower section",
       },
     ],
     media: imgs("proto-07", 9),
@@ -603,10 +513,13 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "돗자리 to 가방 — 소재", en: "Mat to Bag: Materials" },
     meta: { ko: "부자재, 내장재 테스트", en: "Hardware and inner materials" },
     date: "2026.11.04 – 11.10",
+    facts: [
+      { label: "Purpose", text: { ko: "돗자리를 가방으로 사용할 때 필요한 부자재와 충전재 검토", en: "Review the hardware and filling needed to use the mat as a bag" } },
+    ],
     body: [
       {
-        ko: "돗자리가 그대로 가방이 될 수 있도록, 가방에 필요한 부자재와 속에 들어갈 재료를 테스트했다. 웨빙과 고리 등 여러 부자재를 비교하며 스트랩을 달아 직접 메어 보았고, 돗자리 내부에는 PE 폼을 넣어 더 따뜻하고 폭신하게 만들었다.",
-        en: "So that the mat could become the bag itself, we tested the hardware it needs and the materials that go inside. We compared webbing and fittings, sewed on straps and carried it ourselves, then added PE foam to make the mat warmer and softer.",
+        ko: "01 웨빙과 고리를 비교하고 스트랩을 달아 직접 메어 봄\n02 바닥의 냉기를 줄이고 푹신하게 앉을 수 있도록 돗자리 안에 PE 폼을 넣음\n03 가방의 크기가 커서, 휴대성이 불편하고, 처짐 문제로 이쁘지 않았음",
+        en: "01 Compared webbing and hooks, attached straps and carried it ourselves\n02 Put PE foam inside the mat to reduce cold from the ground and make it soft to sit on\n03 The bag was large, so it was awkward to carry, and it sagged and didn't look good",
       },
     ],
     media: imgs("bag", 5),
@@ -623,10 +536,13 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "돗자리 to 가방 — 구조", en: "Mat to Bag: Folding" },
     meta: { ko: "접는 방식, 수납, 사용자 경험", en: "Folding, storage, user experience" },
     date: "2026.11.12 – 11.15",
+    facts: [
+      { label: "Purpose", text: { ko: "돗자리를 접어 가방으로 만드는 방식 검토", en: "Review ways of folding the mat into a bag" } },
+    ],
     body: [
       {
-        ko: "돗자리에서 가방으로 바뀌는 방법을 여러 가지로 만들어 보며 사용자 경험을 테스트했다. 접는 순서와 손잡이의 위치, 파이프를 수납하는 방식을 바꿔 가며 펴고 접는 과정이 가장 자연스러운 구조를 찾았다.",
-        en: "We built several ways for the mat to turn into a bag and tested how each one feels to use. By changing the folding order, the position of the handles and the way the pipes are stored, we looked for the structure that opens and packs most naturally.",
+        ko: "01 돗자리를 접는 순서와 손잡이 위치를 바꿔 가며 가방 형태를 비교함\n02 파이프를 넣는 방식에 따라 돗자리를 접고 펼 때 동작이 어떻게 달라지는지 살펴봄\n03 여러 안을 직접 사용해 보고 접고 펴는 동작이 가장 자연스러운 구조를 선택함",
+        en: "01 Compared bag forms by changing the folding order and handle position\n02 Looked at how the way the pipes go in changes the motion of folding and unfolding\n03 Tried the options ourselves and chose the structure that folds and unfolds most naturally",
       },
     ],
     media: imgs("bag-method", 7),
@@ -647,10 +563,14 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "돗자리 to 가방 — 그래픽", en: "Mat to Bag: Graphics" },
     meta: { ko: "설치 설명서, 실크스크린", en: "Setup guide, silkscreen" },
     date: "2026.11.19 – 11.23",
+    facts: [
+      { label: "Purpose", text: { ko: "돗자리에 인쇄할 조립 안내 그래픽의 크기와 위치 결정", en: "Decide the size and position of the assembly guide graphics printed on the mat" } },
+      { label: "Method", text: { ko: "실크스크린 인쇄", en: "Silkscreen printing" } },
+    ],
     body: [
       {
-        ko: "돗자리에 들어갈 그래픽을 테스트하고 완성했다. 설치 설명서를 여러 크기와 구성으로 출력해 돗자리 위에 직접 올려 보며 위치를 정했다. 이후 노광과 세척을 거쳐 실크스크린 판을 만들고, 완성한 조립 순서 그림과 설명을 돗자리 원단에 인쇄했다.",
-        en: "We tested and finalised the graphics for the mat. We printed the setup guide in different sizes and arrangements and laid it on the mat to decide where it should go, We then exposed and washed out the screens, and printed the finished assembly drawings and instructions onto the mat fabric.",
+        ko: "01 조립 안내를 여러 크기와 구성으로 출력해 돗자리 위에 놓고 비교함\n02 크기와 위치를 정한 뒤 노광과 세척을 거쳐 실크스크린 판을 제작함\n03 조립 순서를 담은 그림과 설명을 돗자리 원단에 인쇄함",
+        en: "01 Printed the assembly guide in several sizes and layouts and compared them on the mat\n02 After fixing size and position, made the screens through exposure and washout\n03 Printed the assembly drawings and instructions onto the mat fabric",
       },
     ],
     media: imgs("graphic", 8),
@@ -669,10 +589,13 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "CMF 베리에이션", en: "CMF Variation" },
     meta: { ko: "컬러, 원단, 렌더링", en: "Colour, fabric, rendering" },
     date: "2026.11.23 – 11.24",
+    facts: [
+      { label: "Focus", text: { ko: "코어와 원단의 색상 조합 검토", en: "Review colour combinations of the core and fabric" } },
+    ],
     body: [
       {
-        ko: "코어 색과 원단 중 하나를 기준으로 컬러 하모니를 맞췄다. 동대문에서 원단을, 문래에서 후가공 샘플을 발품 팔았다.",
-        en: "We built the colour harmony around either the core or the fabric — sourcing fabric in Dongdaemun and finishing samples in Mullae.",
+        ko: "01 키샷 내에서 컬러 베리에이션을 진행함.\n02 어두운 색, 쑥 색 등을 고려했으나 캠핑용품의 이미지에서 벗어나지 못했음\n03 코어 색상을 먼저 정하고 원단을 맞춘 안과 원단을 기준으로 코어 색상을 맞춘 안을 비교함",
+        en: "01 Ran colour variations in KeyShot.\n02 Considered dark tones, mugwort green and others, but they still looked like camping gear\n03 Compared options that matched the fabric to a chosen core colour with options that matched the core to the fabric",
       },
     ],
     media: imgs("cmf", 7),
@@ -694,6 +617,17 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "파이널 목업", en: "Final Mock-up" },
     meta: { ko: "도색, 파이프, 속지, 재단, 봉제", en: "Painting, pipes, inner sheet, cutting, sewing" },
     date: "2026.11.23 – 11.24",
+    facts: [
+      { label: "Fabric", text: { ko: "라이트 그레이 혼방 원단(폴리에스터 65%, 면 35%)", en: "Light grey blended fabric (65% polyester, 35% cotton)" } },
+      { label: "Filling", text: { ko: "PE 폼, 심지", en: "PE foam, interfacing" } },
+      { label: "Finish", text: { ko: "금속 부품 샌드블라스트 및 아노다이징", en: "Sandblasted and anodised metal parts" } },
+    ],
+    body: [
+      {
+        ko: "01 코어, 조인트 부분은 3D프린팅으로 제작 후, 사포질 및 도색을 진행함\n02 앉았을 때 푹신하도록 돗자리에 PE 폼을 넣고, 가방으로 접었을 때 형태가 유지되도록 심지를 덧댐\n03 금속 부품은 샌드블라스트와 아노다이징으로 균일한 무광 질감을 냄",
+        en: "01 The core and joints were 3D-printed, then sanded and painted\n02 Put PE foam in the mat for a soft seat, and added interfacing so it holds its shape when folded into a bag\n03 Sandblasted and anodised the metal parts for an even matte finish",
+      },
+    ],
     media: imgs("final-mockup", 9),
     // 0–2 조인트 도색, 3 파이프, 4 속지, 5·6 재단, 7 완성된 돗자리, 8 재봉 영상
     board: [2],
