@@ -510,7 +510,7 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "bag",
-    title: { ko: "돗자리 to 가방 — 소재", en: "Mat to Bag: Materials" },
+    title: { ko: "BAG TO MAT — 소재", en: "BAG TO MAT: Materials" },
     meta: { ko: "부자재, 내장재 테스트", en: "Hardware and inner materials" },
     date: "2026.11.04 – 11.10",
     facts: [
@@ -533,7 +533,7 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "bag-method",
-    title: { ko: "돗자리 to 가방 — 구조", en: "Mat to Bag: Folding" },
+    title: { ko: "BAG TO MAT — 구조", en: "BAG TO MAT: Folding" },
     meta: { ko: "접는 방식, 수납, 사용자 경험", en: "Folding, storage, user experience" },
     date: "2026.11.12 – 11.15",
     facts: [
@@ -560,7 +560,7 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "graphic",
-    title: { ko: "돗자리 to 가방 — 그래픽", en: "Mat to Bag: Graphics" },
+    title: { ko: "BAG TO MAT — 그래픽", en: "BAG TO MAT: Graphics" },
     meta: { ko: "설치 설명서, 실크스크린", en: "Setup guide, silkscreen" },
     date: "2026.11.19 – 11.23",
     facts: [
@@ -646,7 +646,7 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "스튜디오 촬영", en: "Studio Shoot" },
     meta: { ko: "제품 단독, 디테일, 조립", en: "Product, details, assembly" },
     date: "2026.11.26",
-    media: imgs("studio", 21),
+    media: imgs("studio", 22),
     // 보드: 제품 단독(13), 누워서 읽기(04), 가방(01) — 번호는 0부터. 겹치는 컷은 _originals/archive/studio/_unused 로 옮겨 뺐음
     board: [13, 3, 0],
     layout: [
@@ -737,6 +737,7 @@ export const archive: ArchiveEntry[] = [
           { k: 19, w: 1168, h: 670, box: [0, 0, 1169, 670] },
         ],
       },
+      { top: 34, gap: 0, tiles: [{ k: 21, w: 1168, h: 778 }] },
     ],
   },
   {

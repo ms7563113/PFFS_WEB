@@ -782,6 +782,10 @@
     {
       "src": "/images/archive/studio/21.jpg",
       "ratio": "1350/2400"
+    },
+    {
+      "src": "/images/archive/studio/22.jpg",
+      "ratio": "2400/1599"
     }
   ]
 }
