@@ -19,48 +19,70 @@
     {
       "src": "/images/archive/bag/05.jpg",
       "ratio": "2400/1350"
-    },
+    }
+  ],
+  "bag-method": [
     {
-      "src": "/images/archive/bag/06.jpg",
+      "src": "/images/archive/bag-method/01.jpg",
       "ratio": "2400/1600"
     },
     {
-      "src": "/images/archive/bag/07.jpg",
+      "src": "/images/archive/bag-method/02.jpg",
       "ratio": "2400/1600"
     },
     {
-      "src": "/images/archive/bag/08.jpg",
+      "src": "/images/archive/bag-method/03.jpg",
       "ratio": "2400/1600"
     },
     {
-      "src": "/images/archive/bag/flip-1/01.jpg",
+      "src": "/images/archive/bag-method/04.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag-method/05.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag-method/06.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/bag-method/flip-1/01.jpg",
       "ratio": "2400/1600",
       "frames": [
-        "/images/archive/bag/flip-1/01.jpg",
-        "/images/archive/bag/flip-1/02.jpg",
-        "/images/archive/bag/flip-1/03.jpg",
-        "/images/archive/bag/flip-1/04.jpg",
-        "/images/archive/bag/flip-1/05.jpg",
-        "/images/archive/bag/flip-1/06.jpg"
+        "/images/archive/bag-method/flip-1/01.jpg",
+        "/images/archive/bag-method/flip-1/02.jpg",
+        "/images/archive/bag-method/flip-1/03.jpg",
+        "/images/archive/bag-method/flip-1/04.jpg",
+        "/images/archive/bag-method/flip-1/05.jpg",
+        "/images/archive/bag-method/flip-1/06.jpg"
       ]
     }
   ],
   "cmf": [
     {
       "src": "/images/archive/cmf/01.jpg",
-      "ratio": "1600/2400"
+      "ratio": "1796/1122"
     },
     {
       "src": "/images/archive/cmf/02.jpg",
-      "ratio": "1600/2400"
+      "ratio": "1796/1122"
     },
     {
       "src": "/images/archive/cmf/03.jpg",
-      "ratio": "2400/1600"
+      "ratio": "1796/1122"
+    },
+    {
+      "src": "/images/archive/cmf/04.jpg",
+      "ratio": "1796/1122"
+    },
+    {
+      "src": "/images/archive/cmf/05.jpg",
+      "ratio": "1796/1122"
     },
     {
       "src": "/images/archive/cmf/flip-1/01.jpg",
-      "ratio": "1800/2400",
+      "ratio": "878/660",
       "frames": [
         "/images/archive/cmf/flip-1/01.jpg",
         "/images/archive/cmf/flip-1/02.jpg",
@@ -73,26 +95,44 @@
         "/images/archive/cmf/flip-1/09.jpg",
         "/images/archive/cmf/flip-1/10.jpg",
         "/images/archive/cmf/flip-1/11.jpg",
-        "/images/archive/cmf/flip-1/12.jpg",
-        "/images/archive/cmf/flip-1/13.jpg",
-        "/images/archive/cmf/flip-1/14.jpg",
-        "/images/archive/cmf/flip-1/15.jpg",
-        "/images/archive/cmf/flip-1/16.jpg",
-        "/images/archive/cmf/flip-1/17.jpg",
-        "/images/archive/cmf/flip-1/18.jpg",
-        "/images/archive/cmf/flip-1/19.jpg",
-        "/images/archive/cmf/flip-1/20.jpg",
-        "/images/archive/cmf/flip-1/21.jpg",
-        "/images/archive/cmf/flip-1/22.jpg",
-        "/images/archive/cmf/flip-1/23.jpg",
-        "/images/archive/cmf/flip-1/24.jpg",
-        "/images/archive/cmf/flip-1/25.jpg",
-        "/images/archive/cmf/flip-1/26.jpg",
-        "/images/archive/cmf/flip-1/27.jpg",
-        "/images/archive/cmf/flip-1/28.jpg",
-        "/images/archive/cmf/flip-1/29.jpg",
-        "/images/archive/cmf/flip-1/30.jpg",
-        "/images/archive/cmf/flip-1/31.jpg"
+        "/images/archive/cmf/flip-1/12.jpg"
+      ]
+    },
+    {
+      "src": "/images/archive/cmf/flip-2/01.jpg",
+      "ratio": "1800/2400",
+      "frames": [
+        "/images/archive/cmf/flip-2/01.jpg",
+        "/images/archive/cmf/flip-2/02.jpg",
+        "/images/archive/cmf/flip-2/03.jpg",
+        "/images/archive/cmf/flip-2/04.jpg",
+        "/images/archive/cmf/flip-2/05.jpg",
+        "/images/archive/cmf/flip-2/06.jpg",
+        "/images/archive/cmf/flip-2/07.jpg",
+        "/images/archive/cmf/flip-2/08.jpg",
+        "/images/archive/cmf/flip-2/09.jpg",
+        "/images/archive/cmf/flip-2/10.jpg",
+        "/images/archive/cmf/flip-2/11.jpg",
+        "/images/archive/cmf/flip-2/12.jpg",
+        "/images/archive/cmf/flip-2/13.jpg",
+        "/images/archive/cmf/flip-2/14.jpg",
+        "/images/archive/cmf/flip-2/15.jpg",
+        "/images/archive/cmf/flip-2/16.jpg",
+        "/images/archive/cmf/flip-2/17.jpg",
+        "/images/archive/cmf/flip-2/18.jpg",
+        "/images/archive/cmf/flip-2/19.jpg",
+        "/images/archive/cmf/flip-2/20.jpg",
+        "/images/archive/cmf/flip-2/21.jpg",
+        "/images/archive/cmf/flip-2/22.jpg",
+        "/images/archive/cmf/flip-2/23.jpg",
+        "/images/archive/cmf/flip-2/24.jpg",
+        "/images/archive/cmf/flip-2/25.jpg",
+        "/images/archive/cmf/flip-2/26.jpg",
+        "/images/archive/cmf/flip-2/27.jpg",
+        "/images/archive/cmf/flip-2/28.jpg",
+        "/images/archive/cmf/flip-2/29.jpg",
+        "/images/archive/cmf/flip-2/30.jpg",
+        "/images/archive/cmf/flip-2/31.jpg"
       ]
     }
   ],
@@ -125,6 +165,45 @@
       "ratio": "993/1323"
     }
   ],
+  "final-mockup": [
+    {
+      "src": "/images/archive/final-mockup/01.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/final-mockup/02.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/final-mockup/03.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/final-mockup/04.jpg",
+      "ratio": "2400/1279"
+    },
+    {
+      "src": "/images/archive/final-mockup/05.jpg",
+      "ratio": "2400/1082"
+    },
+    {
+      "src": "/images/archive/final-mockup/06.jpg",
+      "ratio": "1800/2400"
+    },
+    {
+      "src": "/images/archive/final-mockup/07.jpg",
+      "ratio": "1800/2400"
+    },
+    {
+      "src": "/images/archive/final-mockup/08.jpg",
+      "ratio": "2400/1800"
+    },
+    {
+      "src": "/images/archive/final-mockup/video-01.jpg",
+      "ratio": "1080/1920",
+      "video": "/videos/archive/final-mockup/01.mp4"
+    }
+  ],
   "graphic": [
     {
       "src": "/images/archive/graphic/01.jpg",
@@ -140,7 +219,23 @@
     },
     {
       "src": "/images/archive/graphic/04.jpg",
+      "ratio": "1800/2400"
+    },
+    {
+      "src": "/images/archive/graphic/05.jpg",
+      "ratio": "1800/2400"
+    },
+    {
+      "src": "/images/archive/graphic/06.jpg",
       "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/graphic/07.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/graphic/08.jpg",
+      "ratio": "2400/1382"
     }
   ],
   "interview": [
@@ -267,6 +362,24 @@
     {
       "src": "/images/archive/joint-workshop/04.jpg",
       "ratio": "1600/2400"
+    }
+  ],
+  "midterm": [
+    {
+      "src": "/images/archive/midterm/01.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/midterm/02.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/midterm/03.jpg",
+      "ratio": "2400/1350"
+    },
+    {
+      "src": "/images/archive/midterm/04.jpg",
+      "ratio": "1350/2400"
     }
   ],
   "outdoor": [
@@ -465,47 +578,41 @@
       "ratio": "2400/1570"
     }
   ],
-  "proto-08": [
+  "proto-07": [
     {
-      "src": "/images/archive/proto-08/01.jpg",
-      "ratio": "2400/1600"
+      "src": "/images/archive/proto-07/01.jpg",
+      "ratio": "2272/1202"
     },
     {
-      "src": "/images/archive/proto-08/02.jpg",
-      "ratio": "1350/2400"
-    },
-    {
-      "src": "/images/archive/proto-08/03.jpg",
-      "ratio": "1350/2400"
-    },
-    {
-      "src": "/images/archive/proto-08/04.jpg",
-      "ratio": "2400/1600"
-    },
-    {
-      "src": "/images/archive/proto-08/05.jpg",
+      "src": "/images/archive/proto-07/02.jpg",
       "ratio": "2400/1350"
     },
     {
-      "src": "/images/archive/proto-08/06.jpg",
-      "ratio": "2400/1350"
-    }
-  ],
-  "silkscreen": [
+      "src": "/images/archive/proto-07/03.jpg",
+      "ratio": "1350/2400"
+    },
     {
-      "src": "/images/archive/silkscreen/01.jpg",
+      "src": "/images/archive/proto-07/04.jpg",
+      "ratio": "1350/2400"
+    },
+    {
+      "src": "/images/archive/proto-07/05.jpg",
+      "ratio": "2400/1800"
+    },
+    {
+      "src": "/images/archive/proto-07/06.jpg",
       "ratio": "2400/1600"
     },
     {
-      "src": "/images/archive/silkscreen/02.jpg",
-      "ratio": "2400/1382"
+      "src": "/images/archive/proto-07/07.jpg",
+      "ratio": "2400/1350"
     },
     {
-      "src": "/images/archive/silkscreen/03.jpg",
+      "src": "/images/archive/proto-07/08.jpg",
       "ratio": "1800/2400"
     },
     {
-      "src": "/images/archive/silkscreen/04.jpg",
+      "src": "/images/archive/proto-07/09.jpg",
       "ratio": "1800/2400"
     }
   ],
@@ -630,7 +737,7 @@
     },
     {
       "src": "/images/archive/studio/18.jpg",
-      "ratio": "1600/2400"
+      "ratio": "1816/2400"
     },
     {
       "src": "/images/archive/studio/19.jpg",

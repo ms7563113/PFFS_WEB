@@ -52,6 +52,8 @@ export type ArchiveEntry = {
   flipMs?: number;
   /** 플립북 정지 프레임 뒤에 깔리는 색 (기본 검정 — 흰 문서용). 밝은 배경 렌더는 배경색에 맞추고, 사진처럼 칸을 꽉 채우려면 "none" */
   boardMatte?: string;
+  /** 보드 썸네일(3:2)로 자를 때의 기준 위치. media 번호 → CSS object-position. 세로 사진에서 제품이 잘릴 때 씀 */
+  boardFocus?: Record<number, string>;
   /** 상세 화면 사진 배치를 직접 지정 (Figma 시안대로). 없으면 가로 사진은 꽉 차게, 세로 사진은 둘씩 자동 배치 */
   layout?: LayoutRow[];
 };
@@ -559,69 +561,113 @@ export const archive: ArchiveEntry[] = [
     ],
   },
   {
-    id: "proto-08",
-    title: { ko: "8호기", en: "No. 8" },
-    meta: { ko: "자석 캐노피, 베이어닛 지지대, 돗자리 to 가방", en: "Magnetic canopy, bayonet support, mat-to-bag" },
-    date: "2026.11.10 – 11.21",
+    id: "proto-07",
+    title: { ko: "7호기", en: "No. 7" },
+    meta: { ko: "코어 L자 베이어닛 마운트, 캐노피 자석 고정", en: "Core with L-shaped bayonet mount, magnetic canopy" },
+    date: "2026.11.09 – 11.14",
     body: [
       {
-        ko: "캐노피는 단순하고 단단한 자석 탈착으로, 후방 지지대는 L자 베이어닛 마운트로 고정했다. 야외 테스트에서 자석의 안정성과 차양 기능을 확인했다.",
-        en: "The canopy attaches with simple, firm magnets; the rear support locks with an L-shaped bayonet mount. Outdoor tests confirmed the magnets and the shade.",
+        ko: "7호기에서 가장 크게 바뀐 것은 가운데 코어의 디자인과 캐노피를 고정하는 방식이다. 코어는 형상을 다시 설계하고 후방 지지대를 L자 베이어닛 마운트로 고정했으며, 캐노피는 프레임과 캐노피 안에 자석을 넣어 깔끔하게 결합되도록 했다. 또 공차를 수정하고 하단부 길이를 줄였고, 야외 테스트를 통해 자석 고정의 안정성과 차양 기능을 확인했다.",
+        en: "The two biggest changes in No. 7 are the design of the central core and the way the canopy is fixed. We redesigned the core so that the rear support locks in through an L-shaped bayonet mount, and placed magnets inside both the frame and the canopy for a clean attachment. We also corrected the tolerances and shortened the lower section, and confirmed in outdoor tests that the magnets hold and the canopy gives shade.",
       },
     ],
-    notes: {
-      label: { ko: "개선", en: "Improvements" },
-      items: [
-        { ko: "공차 수정, 하단부 길이 단축", en: "Tolerances fixed, shorter lower section" },
-      ],
-    },
-    media: imgs("proto-08", 6),
-    board: [0, 5, 3],
-    // 0 파이프 부품, 1 캐노피·X조인트, 2 캐노피 모서리, 3 타공, 4 파이프 조립, 5 캐노피 디테일
+    media: imgs("proto-07", 9),
+    // 보드: 야외 테스트, 캐노피 결합부, 자석 고정
+    board: [7, 1, 4],
+    boardFocus: { 7: "50% 68%" },
+    // 0 코어 모델링, 1–4 캐노피 자석 고정, 5 타공, 6 파이프 조립, 7·8 야외 테스트
     layout: [
-      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 779 }] },
-      { top: 34, gap: 16, tiles: [{ k: 1, w: 576, h: 864 }, { k: 2, w: 576, h: 864 }] },
-      { top: 34, gap: 16, tiles: [{ k: 3, w: 576, h: 384 }, { k: 4, w: 576, h: 384 }] },
-      { top: 34, gap: 0, tiles: [{ k: 5, w: 1168, h: 657 }] },
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 618 }] },
+      { top: 34, gap: 0, tiles: [{ k: 1, w: 1168, h: 657 }] },
+      { top: 34, gap: 16, tiles: [{ k: 2, w: 576, h: 864 }, { k: 3, w: 576, h: 864 }] },
+      { top: 34, gap: 0, tiles: [{ k: 4, w: 1168, h: 876 }] },
+      { top: 34, gap: 16, tiles: [{ k: 5, w: 576, h: 384 }, { k: 6, w: 576, h: 384 }] },
+      { top: 34, gap: 16, tiles: [{ k: 7, w: 576, h: 768 }, { k: 8, w: 576, h: 768 }] },
+    ],
+  },
+  {
+    id: "midterm",
+    title: { ko: "미드텀 아카이빙", en: "Midterm Archive" },
+    meta: { ko: "", en: "" },
+    date: "2026.10.29",
+    media: imgs("midterm", 4),
+    board: [0, 2],
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 657 }] },
+      { top: 34, gap: 16, tiles: [{ k: 1, w: 576, h: 324 }, { k: 2, w: 576, h: 324 }] },
+      { top: 34, gap: 0, cols: "576fr 592fr", tiles: [{ k: 3, w: 576, h: 1024 }] },
     ],
   },
   {
     id: "bag",
-    title: { ko: "돗자리 to 가방", en: "Mat to Bag" },
-    meta: { ko: "A–D안 테스트, 부자재", en: "Options A–D, hardware" },
-    date: "2026.11.04 – 11.21",
+    title: { ko: "돗자리 to 가방 — 소재", en: "Mat to Bag: Materials" },
+    meta: { ko: "부자재, 내장재 테스트", en: "Hardware and inner materials" },
+    date: "2026.11.04 – 11.10",
     body: [
       {
-        ko: "돗자리가 그대로 가방이 되는 구조를 여러 안으로 테스트했다. 벨크로, 단추, 자석 등 부자재를 비교하며 단단하게 연결하는 방법을 찾았다.",
-        en: "We tested several ways for the mat to become the bag itself, comparing velcro, buttons and magnets to find a firm connection.",
+        ko: "돗자리가 그대로 가방이 될 수 있도록, 가방에 필요한 부자재와 속에 들어갈 재료를 테스트했다. 웨빙과 고리 등 여러 부자재를 비교하며 스트랩을 달아 직접 메어 보았고, 돗자리 내부에는 PE 폼을 넣어 더 따뜻하고 폭신하게 만들었다.",
+        en: "So that the mat could become the bag itself, we tested the hardware it needs and the materials that go inside. We compared webbing and fittings, sewed on straps and carried it ourselves, then added PE foam to make the mat warmer and softer.",
       },
     ],
-    notes: {
-      label: { ko: "개선", en: "Improvements" },
-      items: [
-        { ko: "돗자리 내부에 PE 폼 — 더 따뜻하고 폭신하게", en: "PE foam inside the mat — warmer and softer" },
-      ],
-    },
-    media: imgs("bag", 9),
-    // 보드: 수납 플립북(정지 화면), 메고 들어 본 컷, 스트랩·버클
-    board: [8, 2, 5],
-    boardStill: 3,
-    flipMs: 450,
-    boardMatte: "none",
-    // 0 부자재, 1 스트랩 봉제, 2·3 착용, 4 PE 폼 넣기, 5 스트랩·버클, 6 파이프 수납, 7 전개 패턴, 8 플립북(접고 펴기)
+    media: imgs("bag", 5),
+    board: [2, 4],
+    // 0 부자재, 1 스트랩 봉제, 2·3 착용, 4 PE 폼
     layout: [
-      { top: 0, gap: 0, tiles: [{ k: 8, w: 1168, h: 779 }] },
-      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
       { top: 34, gap: 16, tiles: [{ k: 2, w: 576, h: 384 }, { k: 3, w: 576, h: 384 }] },
       { top: 34, gap: 0, tiles: [{ k: 4, w: 1168, h: 657 }] },
-      { top: 34, gap: 16, tiles: [{ k: 5, w: 576, h: 384 }, { k: 6, w: 576, h: 384 }] },
-      { top: 34, gap: 0, tiles: [{ k: 7, w: 1168, h: 779 }] },
+    ],
+  },
+  {
+    id: "bag-method",
+    title: { ko: "돗자리 to 가방 — 구조", en: "Mat to Bag: Folding" },
+    meta: { ko: "접는 방식, 수납, 사용자 경험", en: "Folding, storage, user experience" },
+    date: "2026.11.12 – 11.15",
+    body: [
+      {
+        ko: "돗자리에서 가방으로 바뀌는 방법을 여러 가지로 만들어 보며 사용자 경험을 테스트했다. 접는 순서와 손잡이의 위치, 파이프를 수납하는 방식을 바꿔 가며 펴고 접는 과정이 가장 자연스러운 구조를 찾았다.",
+        en: "We built several ways for the mat to turn into a bag and tested how each one feels to use. By changing the folding order, the position of the handles and the way the pipes are stored, we looked for the structure that opens and packs most naturally.",
+      },
+    ],
+    media: imgs("bag-method", 7),
+    board: [6, 1],
+    boardStill: 3,
+    boardMatte: "none",
+    flipMs: 450,
+    // 0 파이프 수납, 1 스트랩·버클, 2–5 접는 방식 비교, 6 플립북(접고 펴기)
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 6, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
+      { top: 34, gap: 16, tiles: [{ k: 2, w: 576, h: 384 }, { k: 3, w: 576, h: 384 }] },
+      { top: 34, gap: 16, tiles: [{ k: 4, w: 576, h: 384 }, { k: 5, w: 576, h: 384 }] },
+    ],
+  },
+  {
+    id: "graphic",
+    title: { ko: "돗자리 to 가방 — 그래픽", en: "Mat to Bag: Graphics" },
+    meta: { ko: "설치 설명서, 실크스크린", en: "Setup guide, silkscreen" },
+    date: "2026.11.19 – 11.23",
+    body: [
+      {
+        ko: "돗자리에 들어갈 그래픽을 테스트하고 완성했다. 설치 설명서를 여러 크기와 구성으로 출력해 돗자리 위에 직접 올려 보며 위치를 정했다. 이후 노광과 세척을 거쳐 실크스크린 판을 만들고, 완성한 조립 순서 그림과 설명을 돗자리 원단에 인쇄했다.",
+        en: "We tested and finalised the graphics for the mat. We printed the setup guide in different sizes and arrangements and laid it on the mat to decide where it should go, We then exposed and washed out the screens, and printed the finished assembly drawings and instructions onto the mat fabric.",
+      },
+    ],
+    media: imgs("graphic", 8),
+    board: [6],
+    // 0·1·2 설명서 배치 테스트, 3 노광, 4 세척, 5 원단 인쇄, 6·7 완성된 설명서
+    layout: [
+      { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
+      { top: 34, gap: 0, tiles: [{ k: 2, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 3, w: 576, h: 768 }, { k: 4, w: 576, h: 768 }] },
+      { top: 34, gap: 0, tiles: [{ k: 5, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 6, w: 576, h: 384 }, { k: 7, w: 576, h: 384 }] },
     ],
   },
   {
     id: "cmf",
-    title: { ko: "CMF & 후가공", en: "CMF & Finishing" },
-    meta: { ko: "원단, 도색, 샌드블라스트, 아노다이징", en: "Fabric, painting, sandblasting, anodizing" },
+    title: { ko: "CMF 베리에이션", en: "CMF Variation" },
+    meta: { ko: "컬러, 원단, 렌더링", en: "Colour, fabric, rendering" },
     date: "2026.11.23 – 11.24",
     body: [
       {
@@ -629,50 +675,36 @@ export const archive: ArchiveEntry[] = [
         en: "We built the colour harmony around either the core or the fabric — sourcing fabric in Dongdaemun and finishing samples in Mullae.",
       },
     ],
-    media: imgs("cmf", 4),
-    // 0·1 조인트 도색(세로), 2 도색 건조, 3 렌더 플립북 (상세 화면 맨 아래)
+    media: imgs("cmf", 7),
+    // 0–4 띠 맛보기 렌더, 5 코어 컬러 플립북, 6 제품 렌더 플립북 (상세 화면은 플립북 두 개가 위)
     // 보드: 색이 들어간 정지 프레임 한 장 (상세 화면에서는 따다다닥 넘어감)
-    board: [3, 2, 0],
-    boardStill: 14,
-    boardMatte: "#f1f1f1",
+    board: [5],
+    boardStill: 2,
+    boardMatte: "none",
+    layout: [
+      { top: 0, gap: 0, tiles: [{ k: 5, w: 1168, h: 878 }] },
+      { top: 34, gap: 0, tiles: [{ k: 6, w: 1168, h: 700, box: [294, -127, 675, 900], bg: "#f1f1f1" }] },
+      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 360 }, { k: 1, w: 576, h: 360 }] },
+      { top: 16, gap: 16, tiles: [{ k: 2, w: 576, h: 360 }, { k: 3, w: 576, h: 360 }] },
+      { top: 16, gap: 0, tiles: [{ k: 4, w: 1168, h: 730 }] },
+    ],
+  },
+  {
+    id: "final-mockup",
+    title: { ko: "파이널 목업", en: "Final Mock-up" },
+    meta: { ko: "도색, 파이프, 속지, 재단, 봉제", en: "Painting, pipes, inner sheet, cutting, sewing" },
+    date: "2026.11.23 – 11.24",
+    media: imgs("final-mockup", 9),
+    // 0–2 조인트 도색, 3 파이프, 4 속지, 5·6 재단, 7 완성된 돗자리, 8 재봉 영상
+    board: [2],
     layout: [
       { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 864 }, { k: 1, w: 576, h: 864 }] },
       { top: 34, gap: 0, tiles: [{ k: 2, w: 1168, h: 779 }] },
-      { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 700, box: [294, -127, 675, 900], bg: "#f1f1f1" }] },
-    ],
-  },
-  {
-    id: "silkscreen",
-    title: { ko: "실크스크린", en: "Silkscreen" },
-    meta: { ko: "설명서·로고 인쇄", en: "Printing the guide and logo" },
-    date: "2026.11",
-    media: imgs("silkscreen", 4),
-    // 보드: 스크린 세척, 설명서 인쇄 (번호는 0부터)
-    board: [2, 0],
-    // 0 설명서 디테일, 1 설명서·파이프, 2 스크린 세척, 3 노광
-    layout: [
-      { top: 0, gap: 16, tiles: [{ k: 2, w: 576, h: 768 }, { k: 3, w: 576, h: 768 }] },
-      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
-    ],
-  },
-  {
-    id: "graphic",
-    title: { ko: "그래픽 & 데칼", en: "Graphic & Decals" },
-    meta: { ko: "설치 설명서, 실크스크린, 그래픽 스펙 시트", en: "Setup guide, silkscreen, graphic spec sheet" },
-    date: "2026.11.19 – 11.23",
-    body: [
-      {
-        ko: "제품 안쪽에는 정보가 많기에, 외관에는 대비를 위해 로고 하나만 심플하게. L/R, 방향, 자석 위치는 데칼로 안내한다.",
-        en: "With so much information inside, the outside carries only the logo for contrast. Decals guide L/R, direction and magnet positions.",
-      },
-    ],
-    media: imgs("graphic", 4),
-    board: [0, 3, 1],
-    // 0·1·2 설명서 배치 테스트, 3 조립 순서 원단 인쇄
-    layout: [
-      { top: 0, gap: 0, tiles: [{ k: 3, w: 1168, h: 779 }] },
-      { top: 34, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
-      { top: 34, gap: 0, tiles: [{ k: 2, w: 1168, h: 779 }] },
+      { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 622 }] },
+      { top: 34, gap: 0, tiles: [{ k: 4, w: 1168, h: 526 }] },
+      { top: 34, gap: 16, tiles: [{ k: 5, w: 576, h: 768 }, { k: 6, w: 576, h: 768 }] },
+      { top: 34, gap: 0, cols: "576fr 592fr", tiles: [{ k: 8, w: 576, h: 1024 }] },
+      { top: 34, gap: 0, tiles: [{ k: 7, w: 1168, h: 876 }] },
     ],
   },
   {
@@ -705,7 +737,7 @@ export const archive: ArchiveEntry[] = [
         tiles: [
           { k: 2, w: 378, h: 540, box: [0, -14, 378, 567] },
           { k: 18, w: 378, h: 540, box: [0, 0, 378, 569] },
-          { k: 17, w: 378, h: 540, box: [0, 0, 378, 567] },
+          { k: 17, w: 378, h: 540, box: [-15, 0, 409, 540] },
         ],
       },
       {
@@ -823,7 +855,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "초기 스케치부터 형태 비교, 프로토타입까지 — 목업 중심",
       en: "From first sketches and form comparisons to prototypes — mock-up driven",
     },
-    ids: ["softmock-up", "consult", "joint-workshop", "proto-00", "joint-test", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-08"],
+    ids: ["softmock-up", "consult", "joint-workshop", "proto-00", "joint-test", "proto-01", "proto-02", "proto-03", "proto-04", "proto-05", "proto-06", "proto-07", "midterm"],
   },
   {
     id: "making",
@@ -833,7 +865,7 @@ export const chapters: ArchiveChapter[] = [
       ko: "소재를 고르고 부자재를 찾아 제품으로 만들어 간 과정",
       en: "Choosing materials, finding hardware and making the real thing",
     },
-    ids: ["bag", "cmf", "silkscreen", "graphic"],
+    ids: ["bag", "bag-method", "graphic", "cmf", "final-mockup"],
   },
   {
     id: "result",

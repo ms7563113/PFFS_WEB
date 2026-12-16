@@ -586,9 +586,15 @@ html[data-summary="on"] .arc-step {
   font-weight: 500;
 }
 
+/* 글 폭: 열(692)보다 좁게 두어 오른쪽 사진과 붙어 보이지 않게 */
+.arc-detail-facts,
+.arc-detail-body,
+.arc-detail-notes {
+  max-width: calc(615 * var(--u));
+}
+
 .arc-detail-facts {
   margin-top: calc(78 * var(--u));
-  max-width: calc(660 * var(--u));
 }
 
 .arc-detail-facts span {
@@ -682,6 +688,7 @@ html[data-summary="on"] .arc-step {
   .arc-detail-info { grid-column: auto; position: static; padding-right: 0; margin-bottom: 32px; }
   .arc-detail-images { grid-column: auto; row-gap: 8px; }
   .arc-detail { font-size: 16px; }
+  .arc-detail-facts, .arc-detail-body, .arc-detail-notes { max-width: none; }
   .arc-detail-rows > div { grid-template-columns: 90px 1fr; }
   .arc-detail-rows { margin-top: 24px; }
   .arc-detail-facts, .arc-detail-rows + .arc-detail-body { margin-top: 32px; }

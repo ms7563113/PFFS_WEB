@@ -20,6 +20,8 @@ export type BoardImage = {
   frames?: string[];
   /** 플립북 한 장이 머무는 시간(ms). 없으면 기본값 */
   frameMs?: number;
+  /** 보드 썸네일로 자를 때의 object-position */
+  focus?: string;
   /** 영상 파일 (src 는 포스터) */
   video?: string;
 };
@@ -170,6 +172,7 @@ function Img({
             fill
             sizes={sizes}
             quality={IMAGE_QUALITY}
+            style={im.focus ? { objectPosition: im.focus } : undefined}
           />
         )
       ) : (
