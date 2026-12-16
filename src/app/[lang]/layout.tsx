@@ -15,6 +15,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   const ko = lang === "ko";
   return {
+    metadataBase: new URL("https://www.picarchive.shop"),
+    openGraph: { type: "website", siteName: "PICA", locale: ko ? "ko_KR" : "en_US" },
+    twitter: { card: "summary_large_image" },
     title: { default: "PICA — Picnic With Canopy", template: "%s — PICA" },
     description: ko
       ? "가볍게 휴대하고 필요한 순간 펼쳐, 어디서든 나만의 휴식 공간을 만드는 피크닉 제품."

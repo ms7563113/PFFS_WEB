@@ -24,7 +24,6 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
     id: e.id,
     no: i + 1,
     title: t(e.title, lang),
-    titleEn: e.title.en,
     meta: t(e.meta, lang),
     date: e.date,
     body: (e.body ?? []).map((b) => t(b, lang)),

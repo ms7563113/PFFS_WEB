@@ -733,6 +733,13 @@ html[data-summary="on"] .arc-step {
   aspect-ratio: 16 / 9;
 }
 
+/* 폰: 16:9 그대로면 캐노피가 상단 메뉴에 붙어서, 정사각으로 잘라 제품을 메뉴 아래에 둠 */
+@media (max-width: 760px) {
+  .pica-hero .media-frame {
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
 /* 타이틀 · 컨셉 · 배경 */
 .pica-intro {
   padding: calc(25 * var(--u)) var(--text-x) 0;

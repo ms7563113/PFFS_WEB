@@ -214,7 +214,7 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "joint-workshop",
-    title: { ko: "조인트 워크샵", en: "Joint Workshop" },
+    title: { ko: "조인트 워크숍", en: "Joint Workshop" },
     meta: { ko: "쇼크 코드 연결구조, 조인트 디자인 발산", en: "Shock cord structure, joint ideas" },
     date: "2026.09.30",
     facts: [
@@ -518,7 +518,7 @@ export const archive: ArchiveEntry[] = [
     ],
     body: [
       {
-        ko: "01 웨빙과 고리를 비교하고 스트랩을 달아 직접 메어 봄\n02 바닥의 냉기를 줄이고 푹신하게 앉을 수 있도록 돗자리 안에 PE 폼을 넣음\n03 가방의 크기가 커서, 휴대성이 불편하고, 처짐 문제로 이쁘지 않았음",
+        ko: "01 웨빙과 고리를 비교하고 스트랩을 달아 직접 메어 봄\n02 바닥의 냉기를 줄이고 푹신하게 앉을 수 있도록 돗자리 안에 PE 폼을 넣음\n03 가방의 크기가 커서, 휴대성이 불편하고, 처짐 문제로 예쁘지 않았음",
         en: "01 Compared webbing and hooks, attached straps and carried it ourselves\n02 Put PE foam inside the mat to reduce cold from the ground and make it soft to sit on\n03 The bag was large, so it was awkward to carry, and it sagged and didn't look good",
       },
     ],
@@ -594,8 +594,8 @@ export const archive: ArchiveEntry[] = [
     ],
     body: [
       {
-        ko: "01 키샷 내에서 컬러 베리에이션을 진행함.\n02 어두운 색, 쑥 색 등을 고려했으나 캠핑용품의 이미지에서 벗어나지 못했음\n03 코어 색상을 먼저 정하고 원단을 맞춘 안과 원단을 기준으로 코어 색상을 맞춘 안을 비교함",
-        en: "01 Ran colour variations in KeyShot.\n02 Considered dark tones, mugwort green and others, but they still looked like camping gear\n03 Compared options that matched the fabric to a chosen core colour with options that matched the core to the fabric",
+        ko: "01 키샷 내에서 컬러 베리에이션을 진행함\n02 어두운 색, 쑥 색 등을 고려했으나 캠핑용품의 이미지에서 벗어나지 못했음\n03 코어 색상을 먼저 정하고 원단을 맞춘 안과 원단을 기준으로 코어 색상을 맞춘 안을 비교함",
+        en: "01 Ran colour variations in KeyShot\n02 Considered dark tones, mugwort green and others, but they still looked like camping gear\n03 Compared options that matched the fabric to a chosen core colour with options that matched the core to the fabric",
       },
     ],
     media: imgs("cmf", 7),

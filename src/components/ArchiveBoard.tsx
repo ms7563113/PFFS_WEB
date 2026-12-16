@@ -32,7 +32,6 @@ export type BoardStep = {
   no: number;
   title: string;
   /** 보드에 작게 보이는 영어 제목 */
-  titleEn: string;
   meta: string;
   date: string;
   body: string[];
@@ -517,7 +516,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                       aria-label={`${s.title} ${i + 1}`}
                     >
                       <span className="arc-item-head">
-                        {i === 0 ? s.titleEn : ""}
+                        {i === 0 ? s.title : ""}
                       </span>
                       <Img
                         im={

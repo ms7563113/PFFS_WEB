@@ -18,7 +18,7 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
     <article className="pica">
       {/* 히어로 — 화면 전체 폭 */}
       <section className="pica-hero">
-        <Media item={p.hero} lang={lang} preload />
+        <Media item={p.hero} lang={lang} sizes="(max-width: 760px) 180vw, 100vw" preload />
       </section>
 
       {/* 타이틀 · 컨셉 · 배경 */}

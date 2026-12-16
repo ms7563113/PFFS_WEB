@@ -45,7 +45,11 @@ export default function InfoContent({ lang }: { lang: Locale }) {
         <div className="info-grid">
           {info.designers.map((d) => (
             <div key={d.name.en}>
-              <p className="info-name"><Typed text={d.instagram} at={1250} /></p>
+              <p className="info-name">
+                <a href={`https://www.instagram.com/${d.instagram.replace(/^@/, "")}/`} target="_blank" rel="noopener noreferrer">
+                  <Typed text={d.instagram} at={1250} />
+                </a>
+              </p>
               <p className="info-name">
                 <a href={`mailto:${d.email}`}><Typed text={d.email} at={1400} /></a>
               </p>
