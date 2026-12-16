@@ -1041,7 +1041,7 @@ html[data-summary="on"] .arc-step {
   .pica-person .media-frame { aspect-ratio: 4 / 3 !important; }
   .pica-details { margin-top: 48px; }
   /* 디테일 3장: 세로 2장 + 아래 가로 1장 */
-  .pica-trio { grid-template-columns: 1fr 1fr; }
+  .pica-trio { grid-template-columns: 1fr 1fr; gap: 4px; }
   .pica-trio > :last-child { grid-column: 1 / -1; }
   .pica-trio > :last-child .media-frame { aspect-ratio: 4 / 3 !important; }
   .pica-trio > :last-child img { object-position: 50% 72%; }
@@ -1070,7 +1070,7 @@ html[data-summary="on"] .arc-step {
     grid-row: 1;
     /* 세로 영상을 양옆을 띄운 9:8 로. 제품(캐노피 위 ~ 돗자리 아래)이 들어오는 위치에 고정 */
     height: auto;
-    padding: 12px 32px;
+    padding: 0 32px;
     z-index: 1;
   }
 
