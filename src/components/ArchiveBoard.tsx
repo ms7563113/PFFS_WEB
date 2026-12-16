@@ -626,6 +626,9 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
                     <div
                       key={ri}
                       className="arc-row"
+                      // 모바일 배치 분기용: 칸 수와, 모두 가로 사진인지
+                      data-n={row.tiles.length}
+                      data-land={row.tiles.every((t) => t.w > t.h) ? "1" : "0"}
                       style={
                         {
                           "--cols": row.cols ?? row.tiles.map((t) => `${t.w}fr`).join(" "),
