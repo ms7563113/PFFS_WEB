@@ -311,6 +311,21 @@ html[data-summary="on"] .arc-item[data-first="0"] {
   margin-top: calc(67 * var(--u));
 }
 
+/* 열 때마다 글자가 차례로 써짐. 글자별 시작 시점은 InfoContent 가 animation-delay 로 지정 */
+@media (prefers-reduced-motion: no-preference) {
+  .info-overlay.is-open .tw {
+    animation-name: info-type;
+    animation-duration: 1ms;
+    animation-fill-mode: backwards;
+  }
+}
+
+@keyframes info-type {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .info-inner {
     --side: 16px;
