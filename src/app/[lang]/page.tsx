@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import Media from "@/components/Media";
 import SetupSteps from "@/components/SetupSteps";
-import SetupVideo from "@/components/SetupVideo";
 import { pica } from "@/content/pica";
 import { hasLocale, t } from "@/lib/i18n";
 import { IMAGE_QUALITY } from "@/lib/media";
@@ -91,7 +90,7 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
       {/* 설치: 왼쪽 일러스트는 스크롤, 오른쪽 영상은 고정 */}
       <section className="pica-setup">
         <div className="pica-setup-video">
-          <SetupVideo src={p.setup.video} poster={p.setup.poster} />
+          <video src={p.setup.video} poster={p.setup.poster} autoPlay muted loop playsInline preload="metadata" />
         </div>
         <SetupSteps style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
           {p.setup.steps.map((s, i) => {

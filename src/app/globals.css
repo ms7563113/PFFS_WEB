@@ -1067,10 +1067,16 @@ html[data-summary="on"] .arc-step {
   .pica-setup-video {
     grid-column: 1;
     grid-row: 1;
-    /* 세로 영상을 상단에 16:9 로 (유튜브 앱처럼). 크롭 위치는 SetupVideo 가 재생 시점에 맞춰 옮김 */
+    /* 세로 영상을 양옆을 띄운 9:8 로. 제품(캐노피 위 ~ 돗자리 아래)이 들어오는 위치에 고정 */
     height: auto;
-    aspect-ratio: 16 / 9;
+    padding: 12px 32px;
     z-index: 1;
+  }
+
+  .pica-setup-video video {
+    height: auto;
+    aspect-ratio: 9 / 8;
+    object-position: 50% 63%;
   }
 
   .pica-setup-steps {
