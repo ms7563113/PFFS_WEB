@@ -54,6 +54,7 @@ type Labels = {
   step: string;
   date: string;
   close: string;
+  next: string;
 };
 
 type Props = { chapters: BoardChapter[]; steps: BoardStep[]; labels: Labels };
@@ -231,6 +232,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
   const pushed = useRef(false);
   const closing = useRef(false);
   const instant = useRef(false);
+  const swapping = useRef(false);
 
   // 상세의 k번째 사진에 대응하는 보드 타일 위치 (보드에 없는 사진은 null)
   const gridRects = useCallback(
@@ -264,6 +266,7 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
       if (!byId.has(id) || closing.current) return;
       fromRects.current = animate ? gridRects(id) : [];
       instant.current = !animate;
+      swapping.current = false;
       if (push) {
         history.pushState({ step: id }, "", `#${id}`);
         pushed.current = true;
@@ -281,10 +284,15 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
     const overlay = overlayRef.current;
     document.documentElement.classList.add("no-scroll");
     if (instant.current) return;
-    overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 350,
-      easing: "ease-out",
-    });
+    if (swapping.current) {
+      // 다음 단계로 넘길 때는 배경은 그대로 두고 내용만 새로 올라옴
+      overlay.scrollTop = 0;
+    } else {
+      overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 350,
+        easing: "ease-out",
+      });
+    }
     overlay.querySelectorAll<HTMLElement>("[data-up]").forEach((el, i) => {
       el.animate(
         [
@@ -383,6 +391,26 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
     });
     bg.finished.then(finishClose, finishClose);
   }, [active, finishClose, gridRects]);
+
+  // 보드 순서상 다음 단계 (마지막 단계에서는 없음)
+  const next = useMemo(() => {
+    const no = active ? byId.get(active)?.no : undefined;
+    return no === undefined ? undefined : steps.find((s) => s.no === no + 1);
+  }, [active, byId, steps]);
+
+  const goNext = useCallback(() => {
+    if (!next || closing.current) return;
+    // 기록을 쌓지 않고 주소만 바꿈 — 몇 단계를 넘겼든 Close / 뒤로가기 한 번이면 보드로
+    history.replaceState(
+      pushed.current ? { step: next.id } : null,
+      "",
+      `#${next.id}`,
+    );
+    fromRects.current = [];
+    instant.current = false;
+    swapping.current = true;
+    setActive(next.id);
+  }, [next]);
 
   const requestClose = useCallback(() => {
     if (pushed.current) {
@@ -533,7 +561,26 @@ export default function ArchiveBoard({ chapters, steps, labels }: Props) {
           <button type="button" className="arc-close" onClick={requestClose}>
             {labels.close}
           </button>
-          <div className="arc-detail">
+          {next && (
+            <button
+              type="button"
+              className="arc-next"
+              onClick={goNext}
+              aria-label={`${labels.next}: ${next.title}`}
+              title={next.title}
+            >
+              <svg viewBox="0 0 10 20" fill="none" aria-hidden="true">
+                <path
+                  d="M1.5 1 L8.5 10 L1.5 19"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </button>
+          )}
+          {/* key: 단계가 바뀌면 사진·영상·플립북을 새로 만듦 */}
+          <div className="arc-detail" key={step.id}>
             <div className="arc-detail-info">
               <h1 data-up="">{step.title}</h1>
               <dl className="arc-detail-rows" data-up="">

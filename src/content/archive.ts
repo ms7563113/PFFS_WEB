@@ -856,4 +856,5 @@ export const archiveLabels = {
   date: { ko: "Date", en: "Date" } satisfies L,
   chapter: { ko: "챕터", en: "Chapter" } satisfies L,
   close: { ko: "Close", en: "Close" } satisfies L,
+  next: { ko: "다음 단계", en: "Next step" } satisfies L,
 };

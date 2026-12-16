@@ -59,6 +59,7 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/archive
             step: t(archiveLabels.step, lang),
             date: t(archiveLabels.date, lang),
             close: t(archiveLabels.close, lang),
+            next: t(archiveLabels.next, lang),
           }}
         />
       </section>

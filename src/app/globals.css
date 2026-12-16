@@ -515,6 +515,34 @@ html[data-summary="on"] .arc-step {
   opacity: 0.5;
 }
 
+/* 다음 단계 — 오른쪽 여백 안의 얇은 화살표. 누르는 영역은 넓게, 그림은 작게 */
+.arc-next {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 48px;
+  height: 72px;
+  padding-right: max(3px, calc(4 * var(--u)));
+  transform: translateY(-50%);
+  color: #fff;
+  mix-blend-mode: difference; /* Close 와 같음: 밝은 배경에선 검정, 사진 위에선 흰색 */
+  transition: opacity 0.2s;
+}
+
+.arc-next svg {
+  width: max(9px, calc(12 * var(--u)));
+  height: auto;
+  transition: transform 0.25s;
+}
+
+.arc-next:hover svg {
+  transform: translateX(2px);
+}
+
 /* ----- 상세: Figma 시안 — 왼쪽 글 692 / 사진 1168 (1920px 기준) ----- */
 .arc-detail {
   display: grid;
