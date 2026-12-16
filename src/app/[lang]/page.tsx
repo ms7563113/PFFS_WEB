@@ -53,7 +53,7 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
 
       {/* 사람 — 화면 전체 폭 */}
       <section className="pica-person">
-        <Media item={p.person} lang={lang} />
+        <Media item={p.person} lang={lang} sizes="(max-width: 760px) 240vw, 100vw" />
       </section>
 
       {/* 디테일 3장 + Structure */}
@@ -121,7 +121,7 @@ export default async function PicaPage({ params }: PageProps<"/[lang]">) {
                 width={1600}
                 height={Math.round((1600 * rh) / rw)}
                 quality={IMAGE_QUALITY}
-                sizes="40vw"
+                sizes="(max-width: 760px) 100vw, 40vw"
                 style={{ "--w": s.still.w, aspectRatio: s.still.ratio } as CSSProperties}
               />
             </li>

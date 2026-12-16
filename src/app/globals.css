@@ -375,6 +375,39 @@ html[data-summary="on"] .arc-item[data-first="0"] {
   }
 }
 
+/* 커서가 없는 기기: 사진을 탭하면 두 번째 사진으로 바뀜 */
+@media (hover: none) {
+  .media-frame.has-hover {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .media-frame.has-hover.is-swapped .media-hover {
+    opacity: 1;
+  }
+
+  .media-frame.has-hover::after {
+    content: "Photo +";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1;
+    color: #000;
+    background: rgb(241 241 241 / 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+  }
+
+  .media-frame.has-hover.is-swapped::after {
+    content: "Photo −";
+  }
+}
+
 .media-frame video {
   position: absolute;
   inset: 0;
@@ -678,6 +711,19 @@ html[data-summary="on"] .arc-step {
 }
 
 @media (max-width: 760px) {
+  /* 사진 위를 지나가도 읽히게 바탕을 깔아 줌 */
+  .arc-close {
+    top: 10px;
+    right: 10px;
+    padding: 0 14px;
+    border-radius: 999px;
+    line-height: 34px;
+    color: #000;
+    mix-blend-mode: normal;
+    background: rgb(241 241 241 / 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
   .arc {
     --side: 16px;
     --gap: 8px;
@@ -981,8 +1027,14 @@ html[data-summary="on"] .arc-step {
   .pica-row-1 { margin-top: 64px; }
   .pica-row-2 { margin-top: 64px; }
   .pica-person { margin-top: 48px; }
+  /* 긴 파노라마는 폰에서 너무 작아져서 사람과 제품 중심으로 4:3 크롭 */
+  .pica-person .media-frame { aspect-ratio: 4 / 3 !important; }
   .pica-details { margin-top: 48px; }
-  .pica-trio { grid-template-columns: 1fr; }
+  /* 디테일 3장: 세로 2장 + 아래 가로 1장 */
+  .pica-trio { grid-template-columns: 1fr 1fr; }
+  .pica-trio > :last-child { grid-column: 1 / -1; }
+  .pica-trio > :last-child .media-frame { aspect-ratio: 4 / 3 !important; }
+  .pica-trio > :last-child img { object-position: 50% 72%; }
   .pica-structure { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; padding: 0 16px; }
   .pica-manual { margin-top: 48px; }
   .pica-move { grid-template-columns: 1fr; margin-top: 48px; }
@@ -1002,13 +1054,58 @@ html[data-summary="on"] .arc-step {
   .pica-setup-video {
     grid-column: 1;
     grid-row: 1;
-    height: 55svh;
+    /* 세로 영상: 서 있는 사람 머리부터 돗자리 아래까지 들어오는 높이와 기준점 */
+    height: min(130vw, 68svh);
     z-index: 1;
+  }
+
+  .pica-setup-video video {
+    object-position: 50% 31%;
   }
 
   .pica-setup-steps {
     grid-column: 1;
     grid-row: 2;
+  }
+}
+
+/* 커서가 없는 기기: 일러스트를 탭하면 그 단계의 스틸컷이 화면 가운데에 뜨고, 다시 탭하면 닫힘 */
+@media (hover: none) {
+  .pica-setup-steps li > img,
+  .pica-step-caption {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pica-step-num::after {
+    content: "Photo +";
+    margin-left: 10px;
+    font-size: 11px;
+  }
+
+  .pica-setup-steps li.is-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: rgb(0 0 0 / 0.6);
+    cursor: pointer;
+  }
+
+  .pica-setup-steps li.is-open .pica-still {
+    display: block;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 30;
+    width: calc(100vw - 32px);
+    max-height: 80svh;
+    object-fit: contain;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: none;
+    pointer-events: auto;
+    cursor: pointer;
   }
 }
 

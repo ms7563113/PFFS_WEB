@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SwapFrame from "@/components/SwapFrame";
 import { IMAGE_QUALITY, isVideo, mediaExists, type MediaItem } from "@/lib/media";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -16,10 +17,11 @@ export default function Media({ item, lang, sizes = "100vw", preload }: Props) {
   const exists = mediaExists(item.src);
   const alt = item.alt ? t(item.alt, lang) : "";
   const hover = item.hover && mediaExists(item.hover) ? item.hover : null;
+  const Frame = hover ? SwapFrame : "div";
 
   return (
     <figure className="media">
-      <div className={`media-frame${hover ? " has-hover" : ""}`} style={{ aspectRatio: ratio }}>
+      <Frame className={`media-frame${hover ? " has-hover" : ""}`} style={{ aspectRatio: ratio }}>
         {!exists ? (
           <div className="media-placeholder">
             <span>{item.src}</span>
@@ -44,7 +46,7 @@ export default function Media({ item, lang, sizes = "100vw", preload }: Props) {
             )}
           </>
         )}
-      </div>
+      </Frame>
       {item.caption && <figcaption className="caption">{t(item.caption, lang)}</figcaption>}
     </figure>
   );
