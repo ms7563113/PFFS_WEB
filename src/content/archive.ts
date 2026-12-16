@@ -283,8 +283,8 @@ export const archive: ArchiveEntry[] = [
       },
     ],
     media: imgs("joint-test", 4),
-    // 보드(메인)에는 스케치 1장 (번호는 npm run archive 출력 순서, 0부터)
-    board: [7],
+    // 보드(메인)에는 부품 사진 1장 (번호는 npm run archive 출력 순서, 0부터)
+    board: [1],
     // 0 도면, 1 DSC03330 부품, 2 DSC03355 조립, 3 DSC03362 파이프, 4 DSC03639 조인트, 5 스케치 띠, 6 Rhino, 7 스케치, 8 스케치
     layout: [
       { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 657 }] },
@@ -523,7 +523,7 @@ export const archive: ArchiveEntry[] = [
       },
     ],
     media: imgs("bag", 5),
-    board: [2, 4],
+    board: [0, 4],
     // 0 부자재, 1 스트랩 봉제, 2·3 착용, 4 PE 폼
     layout: [
       { top: 0, gap: 16, tiles: [{ k: 0, w: 576, h: 384 }, { k: 1, w: 576, h: 384 }] },
@@ -744,17 +744,30 @@ export const archive: ArchiveEntry[] = [
     title: { ko: "야외 촬영", en: "Outdoor Shoot" },
     meta: { ko: "이동, 설치, 사용", en: "Carry, setup, use" },
     date: "2026.12.02",
-    media: imgs("outdoor", 10),
-    board: [0, 5, 4],
-    // 0 누워 앉기, 1·2 세로(철탑), 3 측면, 4 손·파이프, 5 제품 단독, 6·7 세로, 8 캐노피, 9 접어 둔 상태
+    media: imgs("outdoor", 18),
+    board: [8, 17, 15],
+    // 이동 0–2, 펼치기·조립 3·4, 사용 5–11, 디테일 12–16, 제품 단독 17
     layout: [
       { top: 0, gap: 0, tiles: [{ k: 0, w: 1168, h: 779 }] },
       { top: 34, gap: 16, tiles: [{ k: 1, w: 576, h: 864 }, { k: 2, w: 576, h: 864 }] },
       { top: 34, gap: 0, tiles: [{ k: 3, w: 1168, h: 779 }] },
-      { top: 34, gap: 16, tiles: [{ k: 4, w: 576, h: 384 }, { k: 5, w: 576, h: 384 }] },
+      { top: 34, gap: 0, tiles: [{ k: 4, w: 1168, h: 453 }] },
+      { top: 34, gap: 0, tiles: [{ k: 5, w: 1168, h: 780 }] },
       { top: 34, gap: 16, tiles: [{ k: 6, w: 576, h: 864 }, { k: 7, w: 576, h: 864 }] },
       { top: 34, gap: 0, tiles: [{ k: 8, w: 1168, h: 779 }] },
-      { top: 34, gap: 0, tiles: [{ k: 9, w: 1168, h: 779 }] },
+      { top: 34, gap: 16, tiles: [{ k: 9, w: 576, h: 864 }, { k: 10, w: 576, h: 864 }] },
+      { top: 34, gap: 0, tiles: [{ k: 11, w: 1168, h: 779 }] },
+      {
+        top: 34,
+        gap: 16,
+        tiles: [
+          { k: 12, w: 378, h: 567 },
+          { k: 13, w: 378, h: 567 },
+          { k: 14, w: 378, h: 567 },
+        ],
+      },
+      { top: 34, gap: 16, tiles: [{ k: 15, w: 576, h: 384 }, { k: 16, w: 576, h: 384 }] },
+      { top: 34, gap: 0, tiles: [{ k: 17, w: 1168, h: 779 }] },
     ],
   },
 ];

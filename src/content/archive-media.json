@@ -401,11 +401,11 @@
     },
     {
       "src": "/images/archive/outdoor/05.jpg",
-      "ratio": "2400/1600"
+      "ratio": "1444/560"
     },
     {
       "src": "/images/archive/outdoor/06.jpg",
-      "ratio": "2400/1600"
+      "ratio": "1444/964"
     },
     {
       "src": "/images/archive/outdoor/07.jpg",
@@ -421,6 +421,38 @@
     },
     {
       "src": "/images/archive/outdoor/10.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/11.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/12.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/13.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/14.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/15.jpg",
+      "ratio": "1600/2400"
+    },
+    {
+      "src": "/images/archive/outdoor/16.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/17.jpg",
+      "ratio": "2400/1600"
+    },
+    {
+      "src": "/images/archive/outdoor/18.jpg",
       "ratio": "2400/1600"
     }
   ],
