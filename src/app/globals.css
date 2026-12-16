@@ -986,8 +986,11 @@ html[data-summary="on"] .arc-step {
   pointer-events: none;
 }
 
-.pica-setup-steps li:has(> img:hover) .pica-still {
-  opacity: 1;
+/* 커서가 있는 기기에서만. 아이폰은 탭을 hover 로도 처리해서 조건이 없으면 작은 팝업이 먼저 뜸 */
+@media (hover: hover) {
+  .pica-setup-steps li:has(> img:hover) .pica-still {
+    opacity: 1;
+  }
 }
 
 .pica-setup-steps li > img {
@@ -1038,10 +1041,14 @@ html[data-summary="on"] .arc-step {
   .pica-structure { grid-template-columns: 1fr; gap: 8px; margin-top: 20px; padding: 0 16px; }
   .pica-manual { margin-top: 48px; }
   .pica-move { grid-template-columns: 1fr; margin-top: 48px; }
-  .pica-still { display: none; }
 
   .pica-pair {
     grid-template-columns: 1fr;
+  }
+
+  /* 가방 + 그래픽은 폰에서도 나란히 */
+  .pica-pair.pica-row-1 {
+    grid-template-columns: 1fr 1fr;
   }
 
   /* 모바일: 영상을 위에 고정하고 일러스트가 아래에서 지나감 */
@@ -1054,13 +1061,17 @@ html[data-summary="on"] .arc-step {
   .pica-setup-video {
     grid-column: 1;
     grid-row: 1;
-    /* 세로 영상: 서 있는 사람 머리부터 돗자리 아래까지 들어오는 높이와 기준점 */
-    height: min(130vw, 68svh);
+    /* 세로 영상: 화면 폭만큼의 높이에 7:9 로 가운데 둠 — 답답하지 않으면서 서 있는 머리와 돗자리가 다 들어옴 */
+    height: min(100vw, 52svh);
+    display: flex;
+    justify-content: center;
     z-index: 1;
   }
 
   .pica-setup-video video {
-    object-position: 50% 31%;
+    width: auto;
+    aspect-ratio: 7 / 9;
+    object-position: 50% 32%;
   }
 
   .pica-setup-steps {
@@ -1083,29 +1094,51 @@ html[data-summary="on"] .arc-step {
     font-size: 11px;
   }
 
-  .pica-setup-steps li.is-open::before {
+  .pica-setup-steps li::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 29;
     background: rgb(0 0 0 / 0.6);
-    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0s 0.35s;
   }
 
-  .pica-setup-steps li.is-open .pica-still {
-    display: block;
-    position: fixed;
+  .pica-setup-steps li.is-open::before {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.35s ease;
+  }
+
+  .pica-setup-steps li .pica-still {
     left: 50%;
     top: 50%;
     z-index: 30;
     width: calc(100vw - 32px);
     max-height: 80svh;
     object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -48%) scale(0.97);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 0s 0.35s;
+  }
+
+  .pica-setup-steps li.is-open .pica-still {
     opacity: 1;
-    transform: translate(-50%, -50%);
-    transition: none;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
     pointer-events: auto;
     cursor: pointer;
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 
