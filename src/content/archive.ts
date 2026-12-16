@@ -477,8 +477,8 @@ export const archive: ArchiveEntry[] = [
     ],
     body: [
       {
-        ko: "01 중앙 코어를 다시 설계하고 후방 지지대를 L자형 베이어닛 마운트로 고정함\n02 프레임과 캐노피 안쪽에 자석을 넣어 두 부분이 서로 붙도록 함\n03 결합부의 공차를 조정하고 하단 길이를 줄임",
-        en: "01 Redesigned the central core and locked the rear support with an L-shaped bayonet mount\n02 Placed magnets inside the frame and the canopy so the two attach to each other\n03 Adjusted the tolerances at the connections and shortened the lower section",
+        ko: "01 중앙 코어를 다시 설계하고 후방 지지대를 L자형 베이어닛 마운트로 고정함\n02 프레임과 캐노피 안쪽에 자석을 넣어 두 부분이 서로 붙도록 함\n03 결합부의 공차를 조정하고 하단 길이를 줄임\n04 조인트를 세워 출력하면 적층면을 따라 부러져, 눕혀 출력해 강도를 높임",
+        en: "01 Redesigned the central core and locked the rear support with an L-shaped bayonet mount\n02 Placed magnets inside the frame and the canopy so the two attach to each other\n03 Adjusted the tolerances at the connections and shortened the lower section\n04 Printed the joints lying flat for strength, as upright prints broke along the layer lines",
       },
     ],
     media: imgs("proto-07", 9),
