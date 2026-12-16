@@ -1019,6 +1019,12 @@ html[data-summary="on"] .arc-step {
     --gap: 8px;
     --side: 8px;
     --text-x: 16px;
+    --t-body: 14px; /* 설치 과정 설명과 같은 크기 */
+  }
+
+  .pica-intro,
+  .pica-structure {
+    line-height: 1.45;
   }
 
   .pica-intro {
@@ -1061,17 +1067,10 @@ html[data-summary="on"] .arc-step {
   .pica-setup-video {
     grid-column: 1;
     grid-row: 1;
-    /* 세로 영상: 화면 폭만큼의 높이에 7:9 로 가운데 둠 — 답답하지 않으면서 서 있는 머리와 돗자리가 다 들어옴 */
-    height: min(100vw, 52svh);
-    display: flex;
-    justify-content: center;
+    /* 세로 영상을 상단에 16:9 로 (유튜브 앱처럼). 크롭 위치는 SetupVideo 가 재생 시점에 맞춰 옮김 */
+    height: auto;
+    aspect-ratio: 16 / 9;
     z-index: 1;
-  }
-
-  .pica-setup-video video {
-    width: auto;
-    aspect-ratio: 7 / 9;
-    object-position: 50% 32%;
   }
 
   .pica-setup-steps {
